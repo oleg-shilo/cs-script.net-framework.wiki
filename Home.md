@@ -5,38 +5,40 @@ The project is currently being prepared for migration to GitHub from CodePlex: [
 
 The following is a simple code sample just to give you the idea bout the product:
 
-    dynamic script = CSScript.LoadCode(
-                               @"using System.Windows.Forms;
-                                 public class Script
+```C#
+dynamic script = CSScript.LoadCode(
+                           @"using System.Windows.Forms;
+                             public class Script
+                             {
+                                 public void SayHello(string greeting)
                                  {
-                                     public void SayHello(string greeting)
-                                     {
-                                         MessageBox.Show($""Greeting: {greeting}"");
-                                     }
-                                 }")
-                                 .CreateObject("*");
-    script.SayHello("Hello World!");
-    //-----------------
-    var product = CSScript.CreateFunc<int>(@"int Product(int a, int b)
-                                             {
-                                                 return a * b;
-                                             }");
-    int result = product(3, 4);
-    //-----------------
-    var SayHello = CSScript.LoadMethod(
-                            @"using System.Windows.Forms;
-                              public static void SayHello(string greeting)
-                              {
-                                  MessageBoxSayHello(greeting);
-                                  ConsoleSayHello(greeting);
-                              }
-                              static void MessageBoxSayHello(string greeting)
-                              {
-                                  MessageBox.Show(greeting);
-                              }
-                              static void ConsoleSayHello(string greeting)
-                              {
-                                  Console.WriteLine(greeting);
-                              }")
-                             .GetStaticMethod("SayHello" , typeof(string)); 
-    SayHello("Hello again!");
+                                     MessageBox.Show($""Greeting: {greeting}"");
+                                 }
+                             }")
+                             .CreateObject("*");
+script.SayHello("Hello World!");
+//-----------------
+var product = CSScript.CreateFunc<int>(@"int Product(int a, int b)
+                                         {
+                                             return a * b;
+                                         }");
+int result = product(3, 4);
+//-----------------
+var SayHello = CSScript.LoadMethod(
+                        @"using System.Windows.Forms;
+                          public static void SayHello(string greeting)
+                          {
+                              MessageBoxSayHello(greeting);
+                              ConsoleSayHello(greeting);
+                          }
+                          static void MessageBoxSayHello(string greeting)
+                          {
+                              MessageBox.Show(greeting);
+                          }
+                          static void ConsoleSayHello(string greeting)
+                          {
+                              Console.WriteLine(greeting);
+                          }")
+                         .GetStaticMethod("SayHello" , typeof(string)); 
+SayHello("Hello again!");
+``` 
