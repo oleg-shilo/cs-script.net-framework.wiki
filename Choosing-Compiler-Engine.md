@@ -52,12 +52,12 @@ This page is dedicated to the detailed analysis of the all aspects of hosting ma
 | CS-Script directives | yes                 | no<sup>5</sup>        | no<sup>5</sup>         |
 | Unloading support    | full                | partial<sup>6</sup>   | partial<sup>6</sup>    |
 
-<sub>1 - may improve in future Roslyn releases</br></sub>
-<sub>2 - if caching is triggered may the performance is 100% identical to a fully compiled (non scripted) code</br></sub>
-<sub>3 - significant *initial* loading overhead once per AppDomain; may improve in future Roslyn releases</br></sub>
-<sub>4 - supported by reconfiguring CS-Script to utilize Roslyn compilers</br></sub>
-<sub>5 - supported only assembly referencing and probing directories but no any other directives (no multi file scripting)</br></sub>
-<sub>6 - supported via IEvaluator Extension methods</br></sub> 
+<sub>1 - may improve in future Roslyn releases<br/></sub>
+<sub>2 - if caching is triggered may the performance is 100% identical to a fully compiled (non scripted) code<br/></sub>
+<sub>3 - significant *initial* loading overhead once per AppDomain; may improve in future Roslyn releases<br/></sub>
+<sub>4 - supported by reconfiguring CS-Script to utilize Roslyn compilers<br/></sub>
+<sub>5 - supported only assembly referencing and probing directories but no any other directives (no multi file scripting)<br/></sub>
+<sub>6 - supported via IEvaluator Extension methods<br/></sub> 
         
 ### CodeDom compiler
 ```C#
