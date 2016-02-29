@@ -4,7 +4,7 @@ Interactive environments are essential part of any software development platform
 
 > _A simple [third-party REPL](http://www.codeproject.com/Articles/10212/CSI-A-Simple-C-Interpreter) is included into CS-Script_ _ExtensionPack_ _(cs-script/lib/tools/CSI). However it is rather not as comprehensive as similar products available from other vendors (e.g. Mono)._ 
 
-Instead of developing its own REPL CS-Script makes a strong emphasis on a dedicated rich IDE. The choice of IDE instead or REPL is a recognition of the fact that the complexity of the production level scripting is by far higher then the use-case of REPL (rather 'educational' ny nature) and an industry standard IDE is a more appropriate choice. 
+Instead of developing its own REPL CS-Script makes a strong emphasis on a dedicated rich IDE. The choice of IDE instead or REPL is a recognition of the fact that the complexity of the production level scripting is by far higher then the 'educational' by nature use-case of REPL. Thus an industry standard IDE is a more appropriate choice. 
 
 When developing a stand alone scripts you have two IDEs to choose from:
 
