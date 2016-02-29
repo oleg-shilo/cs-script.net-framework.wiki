@@ -1,6 +1,6 @@
 
 
-# Compiler technology comparison. 
+# Compiler technology comparison
 
 _CS-Script_ allows hosting/executing the scripts being compiled by any of the three supported compilers: CodeDom, Mono and Roslyn. Thanks to generic interface _CS-Script_ offers identical developer experience for all these three compilers. However the compilers themselves are not entirely identical. The choice of the underlying compiler technology my affect runtime behaviour and maintainability of the hosting solution.
 
@@ -116,9 +116,9 @@ Roslyn is another true in-memory compiler. It is fast (code evaluation only) and
 
 * It is still in development. Its native interface can change any time and break _CS-Script_ integration. To address this _CS-Script_ is distributed with the full set of Roslyn assemblies.
 * It is heavy. 
-** The very first call to can take up to 5 seconds to initialize the compiler infrastructure.
-** You need to reference 6.5M of 8 assemblies in total(included in _CS-Script_ distro).
-** Compiling time is heavily affected by number of ref assemblies (Mono doesn't exhibit such a behaviour)
+  * The very first call to can take up to 5 seconds to initialize the compiler infrastructure.
+  * You need to reference 6.5M of 8 assemblies in total(included in _CS-Script_ distro).
+  * Compiling time is heavily affected by number of ref assemblies (Mono doesn't exhibit such a behavior)
 * The compiled scripts are in-memory assemblies. Meaning that they cannot be debugged. There is no any work around.
 * Script cannot have namespaces. There is no any work around.
 * The compiled scripts cannot be referenced by other scripts. The only work around it to reuse the same evaluator instance. 
