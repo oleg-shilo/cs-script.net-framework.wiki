@@ -110,6 +110,7 @@ public class StatusService : Service
 You can also use take an advantage of CS-Script dedicated fully [featured IDE](http://csscriptnpp.codeplex.com/) (Intellisense, execution, debugging, packaging) built on top of Notepad++.
 
 <u>**How to build binaries**</u> 
+
 Source code includes <root>\Build\build.cmd, which builds all CS-Script binaries.
 
 It also includes VS2015 solution for building script engine executable and the class library assemblies to allow more convenient debugging, troubleshooting.  
