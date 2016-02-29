@@ -27,14 +27,16 @@ dynamic script = CSScript.Evaluator
                                          }
                                      }");
 script.SayHello("Hello World!");
-//-----------------
+```
+```C#
 var sqr = await CSScript.Evaluator
                         .CreateDelegateAsync(@"int Sqr(int a)
                                                {
                                                    return a * a;
                                                }");
 OutputPanel.Print(sqr(3));
-//-----------------
+```
+```C#
 var sum = CSScript.Evaluator
                   .CreateDelegateRemotely<int>(@"int Sum(int a, int b)
                                                  {
@@ -44,7 +46,8 @@ var sum = CSScript.Evaluator
 int result = sum(15, 3);
 
 sum.UnloadOwnerDomain();
-//-----------------
+```
+```C#
 var SayHello = CSScript.LoadMethod(
                         @"using System.Windows.Forms;
                           public static void SayHello(string greeting)
