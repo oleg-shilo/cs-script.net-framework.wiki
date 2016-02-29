@@ -1,7 +1,7 @@
 # CS-Script
 _CS-Script is a CLR (Common Language Runtime) based scripting system which uses ECMA-compliant C# as a programming language._
 
-The project is currently being prepared for migration to GitHub from CodePlex: [CS-Script](http://csscriptsource.codeplex.com/). 
+The project is currently being migrated to GitHub from CodePlex: [CS-Script](http://csscriptsource.codeplex.com/). The source code at the moment is available from this [Git repository](http://csscriptsource.codeplex.com/SourceControl/latest).
 
 The following is a simple code sample just to give you the idea bout the product:
 
