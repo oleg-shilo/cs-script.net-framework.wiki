@@ -1,6 +1,5 @@
 
-
-# CS-Script Source
+# CS-Script
 
 _This is the source code repository of the original [CS-Script](http://www.csscript.net/)._
 
