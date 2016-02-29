@@ -109,13 +109,12 @@ public class StatusService : Service
 ```
 You can also use take an advantage of CS-Script dedicated fully [featured IDE](http://csscriptnpp.codeplex.com/) (Intellisense, execution, debugging, packaging) built on top of Notepad++.
 
-<u>**How to build binaries**</u> 
-
+<u>**How to build binaries**</u>    
 Source code includes <root>\Build\build.cmd, which builds all CS-Script binaries.
 
 It also includes VS2015 solution for building script engine executable and the class library assemblies to allow more convenient debugging, troubleshooting.  
 
-<u>**How to install CS-Script on Windows**</u>  
+<u>**How to install CS-Script on Windows**</u>    
 You can download the package from the Downloads page and deploy the package content manually. Alternatively you can use Chocolatey. 
 
 Chocolatey is the repository for the Windows software packages. Chocolatey NuGet is a Machine Package Manager, somewhat like apt-get, but built with Windows in mind. 
