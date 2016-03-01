@@ -1,4 +1,4 @@
-
+<img align="right" src="https://raw.githubusercontent.com/oleg-shilo/cs-script/master/Source/wiki/images/css_logo_codeplex_256x256_2.png" alt="" style="float:right">
 # CS-Script
 
 _This is the source code repository of the original [CS-Script](http://www.csscript.net/)._
