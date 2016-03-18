@@ -12,7 +12,7 @@ At this site you will find:
 * Source code and releases
 * Top-level documentation
 
-_For the in-depth online API documentation please visit [CS-Script Home Page](http://www.csscript.net/)._
+_For the in-depth online API reference documentation please visit [CS-Script Home Page](http://www.csscript.net/)._
 
 This documentation will provide a complete overview of CS-Script functionality but few code snippets below can give you a quick idea what CS-Script is about:
 
