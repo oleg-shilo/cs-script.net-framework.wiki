@@ -9,8 +9,8 @@ In 15 April 2014 (10 years after the first public release) CS-Script has been re
 
 At this site you will find:
 
-* Source code and releases
-* Top-level documentation
+* [Source code](https://github.com/oleg-shilo/cs-script/branches) and [releases](https://github.com/oleg-shilo/cs-script/releases)
+* [Top-level documentation](https://github.com/oleg-shilo/cs-script/wiki/CS-Script-Overview)
 
 _For the in-depth online API reference documentation please visit [CS-Script Home Page](http://www.csscript.net/)._
 
