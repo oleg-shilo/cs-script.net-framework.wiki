@@ -118,7 +118,7 @@ Source code includes <root>\Build\build.cmd, which builds all CS-Script binaries
 It also includes VS2015 solution for building script engine executable and the class library assemblies to allow more convenient debugging, troubleshooting.  
 
 <u>**How to install CS-Script on Windows**</u>    
-You can download the package from the Downloads page and deploy the package content manually. Alternatively you can use Chocolatey. 
+You can download the package from the Downloads page and deploy the package content manually (the procedure is described at the end of this section). Alternatively you can use Chocolatey, which is a preferred way of installing.  
 
 Chocolatey is the repository for the Windows software packages. Chocolatey NuGet is a Machine Package Manager, somewhat like apt-get, but built with Windows in mind. 
 It is also the source repository of the OneGet package manager of Windows 10.
@@ -141,6 +141,21 @@ PM> Install-Package CS-Script
 ```
 After installing the package the VS project will include the scripting.cs file containing the samples for all supported hosting scenarios.
 
- 
+_Manual installation_
+
+Using Chocolatey is a preferred delivery machanizm for CS-Script. The reason is simple. It allows avoiding manual downloading which can lead to silent sneaky disabling of the downloaded content by latest Windows security features. Though you may still have your reasons for the manual installation.
+
+The first step is to download the package and extract the binaries. Be careful there is a huge chance that Windows will silently lock your package and its extracted content preventing it from running. The simplest way to avoid it is to use 7Zip client.
+
+After that you can continue by executing css_config.exe, which does the install. 
+
+Well it's is not truly an "install". CS-Script only needs a few environment variables to be set and a config file created. Even if this is not done it will not prevent you from using CS-Script. The absence of the config file will trigger the use of the defaults and not having envars may not necessarily affect your experience. Thus if for whatever reason you cannot/don't want to execute css_config you can do the rest of install manually as well:
+
+1. Add &lt;cs-script&gt; directory (folder with cscs.exe) into your system PATH
+2. Add CSSCRIPT_DIR envvar with value "&lt;cs-script&gt;"
+
+That is it.
+
+If you still want to use config file then you can create it (<cs-script>\css_config..xml) and use the default content from here: https://github.com/oleg-shilo/cs-script/blob/master/Source/css_config.default.xml
 
  
