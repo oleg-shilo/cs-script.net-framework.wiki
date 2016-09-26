@@ -66,7 +66,7 @@ The default _CS-Script_ distribution includes various components that make scrip
 
 The most convenient way of installing CS-Script is to get it from [Chocolaty](https://chocolatey.org/) (Windows equivalent of Linux _apt-get_)  
 
-_NOTE: Due to the fact that C# 6.0 compiler (Roslyn) is a beta product it is not enabled by default.   The full C# 6.0 support overview can be found here: [.NET 4.6 Support](https://csscriptsource.codeplex.com/wikipage?title=.NET%204.6%20Support)._
+_**NOTE**: Due to the fact that C# 6.0 compiler (Roslyn) is a beta product it is not enabled by default.   The full C# 6.0 support overview can be found here: [.NET 4.6 Support](https://csscriptsource.codeplex.com/wikipage?title=.NET%204.6%20Support)._
 
 ## Hosted script execution
 _Additional [[documentation|Hosted Script Execution]]_
@@ -79,6 +79,8 @@ Later _CS-Script_ support alternative (_compiler-as-service_) compiling services
 * End of 2015 CS-Script v3.10: Roslyn Compilers Beta release v1.2.0-beta-20151211-01
 
 It is entirely up to developer to decide which compiling engine to use. The choice can be dictated by performance, deployment and maintainability considerations but not the convenience of the hosting API. This is because _CS-Script_ encapsulates all three supported C# compilers into a single unified interface CSScript.Evaluator. Thus changing the compiling engine becomes a merely configuration exercise.
+
+_**NOTE:** By default `CSScript.Evaluator` always returns a new instance of `IEvaluator`. If this behavior is undesired change the evaluator access policy by setting `CSScript.EvaluatorConfig.Access` value._
 
 The evaluator allow executing either code fragments or entire class(es) definitions. Script can automatically access host types without any restrictions except types visibility (public vs. private). Scripted objects can be accessed dynamically (via 'dynamic') or statically via interface inheritance or duck-typing or via strongly typed delegates:
 
