@@ -39,7 +39,7 @@ string asmFile = Environment.GetEnvironmentVariable("location:" + Assembly.GetEx
 The script engine always set some environment variables at startup:
 * `CSScriptRuntime` - version of the script engine.  
 * `CSScriptRuntimeLocation` - location of the script engine. 
-
+* `css_nuget` - location of the NuGet packages scripts can load/reference (applicable only for Windows)
 ***
 
 More samples on how obtain the script name from the script can be found in the ReflectScript sample (&gt;cs-script&lt;\Samples\ReflectScript.cs).
