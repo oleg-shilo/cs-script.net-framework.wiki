@@ -1,0 +1,46 @@
+# Objective
+The script engine is a small runtime environment and as such it has some characteristics, which may be accessed/analysed at runtime from the script code itself (reflection). The most important aspects are the name/location of the script file itself and the compiled script assembly. While it may seem to be a trivial task in some cases it can be challenging. For example `Assembly.GetExecutingAssembly().Location` will always be `null` if the script is executed as _in-memory_ assembly (setting in css_config.xml). 
+
+The information about location of the script can be vital for the scenarios that require deterministic knowledge about the location of the modules being executed. For example a script running Web server may need to service static Web content located in the same directory where the script is. Thus the Web server needs to map  the physical location to the virtual path. 
+
+Another example is a complicated custom assembly probing that needs to be done from script. In such case it's important to know the exact location of the script assembly even if it's not loaded as a memory copy. 
+
+CS-Script stores the information about script related locations in _environment variables_, assembly metadata and global CLR object `CSSEnvironment`. Over the years of intensive use it became apparent that the low-dependency approaches (envvars and metadata) are more practical, easier to use and in fact more accurate. You can read in details about all aspects of the CS-Script Runtime [here](http://www.csscript.net/help/Environment.html) and this article will only describe the most common scenarios. 
+
+# Solution
+## Location of script file
+The simplest way of finding the file name of the script being executed is by querying environment variable `EntryScript`:
+```C#
+string scriptFile = Environment.GetEnvironmentVariable("EntryScript");
+```
+However the most accurate approach is to analyze the script assembly metadata. Specifically AssemblyDescriptionAttribute attribute, which the script engine embeds into every compiled script.
+```C#
+static public string GetScriptName(this Assembly assembly)
+{
+    return assembly.GetCustomAttributes(typeof(AssemblyDescriptionAttribute), false)
+                   .Cast<AssemblyDescriptionAttribute>()
+                   .FirstOrDefault()?.Description;
+}
+...
+string scriptFile = Assembly.GetExecutingAssembly().GetScriptName();
+```
+The second approach is more accurate as you can use it when you host the script engine in your application a and potentially multiple scripts can be executed during the session. 
+
+## Location of script assembly file
+The simplest way of finding the file name of the script being executed is by querying environment variable`EntryScriptAssembly`; 
+```C#
+string asmFile = Environment.GetEnvironmentVariable("EntryScriptAssembly");
+```
+However, similarly to the _script name_, the most accurate approach is to analyze the that data, which is specific to the assembly being executed. This can also be done via environment variable. The name of the variable is composed from the fixed common prefix and the hash code that identifies the assembly in the current process:
+```C#
+string asmFile = Environment.GetEnvironmentVariable("location:" + Assembly.GetExecutingAssembly().GetHashCode());
+```
+## Information about script engine
+The script engine always set some environment variables at startup:
+* `CSScriptRuntime` - version of the script engine.  
+* `CSScriptRuntimeLocation` - location of the script engine. 
+
+***
+
+More samples on how obtain the script name from the script can be found in the ReflectScript sample (&gt;cs-script&lt;\Samples\ReflectScript.cs).
+
