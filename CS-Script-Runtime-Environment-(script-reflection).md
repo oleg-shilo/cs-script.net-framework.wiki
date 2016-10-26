@@ -26,7 +26,11 @@ string scriptFile = Assembly.GetExecutingAssembly().GetScriptName();
 ```
 The second approach is more accurate as you can use it when you host the script engine in your application a and potentially multiple scripts can be executed during the session. 
 
-Note: 
+Note: CS-Script always injects AssemblyDescriptionAttibute with the path of the script providing the all conditions below are met:
+ 
+1. `Settins.InjectScriptAssemblyAttribute` is set to `true`. _This is the default configuration._
+2. The engine is configured to use the embedded CodeProvider. _This is the default configuration._
+3. If a custom CodeProvider is enabled (`Settings.UseAlternativeCompiler != ""`) and the script syntax is C# (file has '.cs' file extension). 
 
 
 ## Location of script assembly file
