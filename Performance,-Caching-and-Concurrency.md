@@ -1,9 +1,8 @@
-THIS DOCUMANT IS UNDER DEVELOPMENT AND HAVENT BEEN RELEASED YET
+C# code executed with CS-Script can be extremely performant. However certain execution scenarios can lead to the situations when all benefits of compiled execution offered by CS-Script are completely lost. 
 
-***
+The next two sections explain the internals of the script execution and also provide the guidance on how to chose the best most optimized and most maintainable execution model.  
 
-# Performance
-
+As a rule of thumb is "Rely on _Caching_ and enable _InMemoryAssembly_ loading". 
    
 
 # Caching
@@ -41,7 +40,9 @@ CSScript.GetCachedScriptPath("script full path");
 
 * The cache directories also contain some extra temporary files that are needed for injecting script specific metadata into the script assembly. This metadata is used to allow script reflecting itself: [Script Reflection](https://github.com/oleg-shilo/cs-script/wiki/CS-Script-Runtime-Environment-%28script-reflection%29).    
 
-* Cache directory doesn't grow endlessly and it is of a fixed size. Any temp files that are no longer needed are always removed on script host exit. Purging non temporary but cached compiled scripts if the source scripts do not exist any more can be done by executing `cscs cache -trim` command. 
+* Cache directory doesn't grow endlessly and it is of a fixed size. Any temp files that are no longer needed are always removed on script host exit event. Purging non-temporary but cached compiled scripts (e.g. if the source scripts do not exist any more) can be done by executing `cscs cache -trim` command.<br>
+The script execution footprint on your system does not depend on the number of script executions but rather on the number of unique scripts present on the system and ever been executed. If it is detected that your cache is constantly growing then it needs to be reported as a defect so it can be fixed. 
+
 
 * Caching is not an obstruction but a help. <br> 
 There were a reports about cached files being locked by the executing process leading to compiler error "Access to ...cs.compiled file is denied". This sort of problems is always caused by another process changing the the script file and truing to compile while while the script assembly is still loaded for execution. This scenario is rare but not entirely unusual. It's important to understand that it is a logical problem not a technical one. And while disabling caching will prevent locking it is a very heavy price to be paid and it doesn't address the problem directly.<br> 
