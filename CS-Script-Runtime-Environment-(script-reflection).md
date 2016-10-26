@@ -26,6 +26,9 @@ string scriptFile = Assembly.GetExecutingAssembly().GetScriptName();
 ```
 The second approach is more accurate as you can use it when you host the script engine in your application a and potentially multiple scripts can be executed during the session. 
 
+Note: 
+
+
 ## Location of script assembly file
 The simplest way of finding the file name of the script being executed is by querying environment variable`EntryScriptAssembly`; 
 ```C#
