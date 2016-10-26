@@ -1,8 +1,42 @@
+THIS DOCUMANT IS UNDER DEVELOPMENT AND HAVENT BEEN RELEASED YET
+
+***
+
+# Performance
+
+yyyyyyyyyyyy
+
 # Caching
-The runtime performance of C# scripting solution is identical to the compiled application. The remarkable execution speed is attributed to the fact that the script at runtime is just an ordinary CLR assembly, which just happens to be compiled on-fly. 
+The runtime performance of C# scripting solution is identical to the compiled application. The truly impressive execution speed is attributed to the fact that the script at runtime is just an ordinary CLR assembly, which just happens to be compiled on-fly. 
 
-However the compilation itself is a potential performance hit. The compilation is a heavy task, initialization of the engine can bring an enormous startup overhead. That is why caching comes to the rescue (will be described later). With caching a give script file is never recompiled unless it's changed since the last execution. This concept is extremely similar to the Python caching model. 
+However the compilation itself is a potential performance hit. The compilation is a heavy task, initialization of the engine can bring an enormous startup overhead (e.g. Roslyn). That is when caching comes to the rescue. 
 
+With caching a given script file is never recompiled unless it's changed since the last execution. This concept is extremely similar to the Python caching model. 
+
+The CS-Script sophisticated caching algorithm also partially supports file-less scripts (aka _eval_).
+Thus in the code below two delegates are created but the code is actually compiled only once (what is not possible neither for Mono nor Roslyn). 
+```C#
+var code = @"int Sqr(int a) { return a * a; }";
+
+var sqr1 = CSScript.CodeDomEvaluator.CreateDelegate(code); 
+var sqr2 = CSScript.CodeDomEvaluator.CreateDelegate(code); 
+```
+_Note: Only CodeDOM compiler engine is compatible with caching: calls `CSSCript.Load*`, `CSScript.Compile.*` and `CSScript.CodeDomEvaluator.*`). Thus caching will be effectively disabled for both `CSScript.MonoEvaluator.*` and `CSScript.RoslynEvaluator.*`._
+
+But of course the major benefit of caching comes for script file execution. 
+Sometimes it is required to have a more refine caching control or even switching it completely off. This points will help you to understand some caching internals: 
+* When script file is compiled CS-Script always creates assembly file which is placed in the cache directory.. This is how COdeDOM compilation works. The benefit of file based assembly is that it can be cached and debugged. Something that neither Mono nor Roslyn compiler-as-service solutions can do. 
+* The compiled assembly file is always created. Regardless if the caching is enabled or not. Enabling caching simply allows using the previous compilation result (assembly) if it is still up to date.
+* Location of the compiled script is deterministic and can be deducted from the script file location:
+```C#
+CSScript.GetCachedScriptPath("script full path");
+``` 
+Or you can do this by right-clicking the script file in explorer and selecting the corresponding option from the context menu.
+* The cache directories also contain some extra temporary files that are needed for injecting script specific metadata into the script assembly. This metadata is used to allow script reflecting itself: [Script Reflection](https://github.com/oleg-shilo/cs-script/wiki/CS-Script-Runtime-Environment-%28script-reflection%29).    
+* Cache directory doesn't grow endlessly and it is of a fixed size. Any temp files that are no longer needed are always removed on script host exit. Purging non temporary but cached compiled scripts if the source scripts do not exist any more can be done by executing `cscs cache -trim` command. 
+* Caching is not an obstruction but a help. <br> 
+There were a few reports about cached files being locked by the executing process that, what triggered compiler error "Access to ...cs.compiled file is denied". It is always caused by the fact that the script is being currently loaded/executed and another process has changed the script and tries to compile it again while the script assembly is still loaded. It's important to understand that it is a logical problem not a technical one. And while disabling caching will prevent locking it is a very heavy price to be paid. 
+The more practical and very reliable approach is to keep caching enabled but allow loading assembly as in-memory image leaving the compiled file completely unlocked (details are in the next section).
 
 # Concurrency
 
@@ -33,6 +67,10 @@ The concurrency model is controlled by the `Settings.ConcurrencyControl` configu
 
 
       
+  * With `-inmem` command line switch
+  * With `CSScript.GlobalSettings.InMemoryAssembly = true` from code
+  * With InMemoryAssembly setting in ConfigConsole <br>
+`InMemoryAssembly` is an enormously convenient mode that solves many concurrency problems in a very elegant way. The reason for InMemoryAssembly be set to false by defaultis rather historical. Foe years it has been a default loading model of .NET. But in the releases after v3.16 it will be set to true as a recognition of the new trend tarted with Roslyn, which unconditionally loads the assemblies as in-memory image.  
  
  
  
