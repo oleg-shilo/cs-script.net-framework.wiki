@@ -37,6 +37,11 @@ However sometimes instead of disabling caching completely it may be more benefic
 ```C#
 CSScript.GetCachedScriptPath("script full path");
 ``` 
+A typical all cache data is placed in `%temp%\CSSCRIPT\Cache\<scriptDirHash>`. When hosting CS-Script user can change the location of the all temporary data root folder:
+```C#
+CSSEnvironment.SetScriptTempDir("<some new location>");
+```
+After the call above the cache directory will be remapped as `<some new location>\Cache\<scriptDirHash>` 
 
 * The cache directories also contain some extra temporary files that are needed for injecting script specific metadata into the script assembly. This metadata is used to allow script reflecting itself: [Script Reflection](https://github.com/oleg-shilo/cs-script/wiki/CS-Script-Runtime-Environment-%28script-reflection%29).    
 
