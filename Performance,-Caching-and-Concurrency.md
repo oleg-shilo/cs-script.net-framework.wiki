@@ -20,7 +20,7 @@ var code = @"int Sqr(int a) { return a * a; }";
 var sqr1 = CSScript.CodeDomEvaluator.CreateDelegate(code); 
 var sqr2 = CSScript.CodeDomEvaluator.CreateDelegate(code); 
 ```
-_Note: Only caching is only compatible with CodeDOM compiler engine: calls `CSSCript.Load*`, `CSScript.Compile.*` and `CSScript.CodeDomEvaluator.*`). Thus caching will be effectively disabled for both `CSScript.MonoEvaluator.*` and `CSScript.RoslynEvaluator.*`._
+_Note: Caching (as well as debugging) is only compatible with CodeDOM compiler engine: calls `CSSCript.Load*`, `CSScript.Compile.*` and `CSScript.CodeDomEvaluator.*`). Thus caching will be effectively disabled for both `CSScript.MonoEvaluator.*` and `CSScript.RoslynEvaluator.*`._
 
 But of course the major benefit of caching comes for script file execution. 
 
