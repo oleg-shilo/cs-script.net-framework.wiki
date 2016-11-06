@@ -83,9 +83,13 @@ Set of supported directives is very small set of commend. The full description w
 The following is a set of the most useful directives: 
 
 [//css_inc](http://csscript.net/help/Importing_scripts.html) - import/include another C# script (similar to C++ #include).</br>
+
 [//css_ref](http://csscript.net/help/Using_.NET_assemblies.html) - reference .NET assembly.</br>
+
 [//css_args](http://csscript.net/help/Embedded_Arguments.html) - provide startup arguments.</br>
+
 [//css_dir](http://csscript.net/help/Adding_Searchdirs.html) - set additional probing directories for dependency scripts and assemblies.</br>
+
 [//css_nuget](http://csscript.net/help/script_nugets.html) - reference (and download if not present) NuGet package.
 
 Note, due to the fact that Microsoft stopped distributing the latest C# compiler with it's .NET deployment, support for C# 6.0 syntax requires one extra step to be done. You will need to indicate the location of the Roslyn compiler (deployed with _CS-Script_) either globally or per-script. Read more about it [here](http://csscriptsource.codeplex.com/wikipage?title=.NET%204.6%20Support). 
