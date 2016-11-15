@@ -3,7 +3,8 @@
 * [[CS Script Overview]]
 * [[Hosted Script Execution]]
   * [[Choosing Compiler Engine]]
-* [[Standalone Script Execution]]
+  * [[x86 vs x64|Hosting control]]
+* [[Standalone Script Execution]]  [rewq](Hosting-control)
   * [[C#6.0 support]]
 * [[CS-Script Runtime Environment (script reflection)]]
 * [[Performance, Caching and Concurrency]]
