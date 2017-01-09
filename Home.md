@@ -1,19 +1,33 @@
 <img align="right" src="https://raw.githubusercontent.com/oleg-shilo/cs-script/master/Source/wiki/images/css_logo_codeplex_256x256_2.png" alt="" style="float:right">
 # CS-Script
 
-_This is the source code repository of the original [CS-Script](http://www.csscript.net/)._
-
-> Currently it is used world wide for extending the applications functionality with scripting and as a general purpose scripting environment. It is used by both enthusiasts and by professional programmers. It found its way to non-profit organizations (e.g. educational institutes) as well as to commercial organizations. These are just a few examples: [MediaPortal](http://www.team-mediaportal.com/), FlashDevelop, [K2 API](http://www.flashdevelop.org/wikidocs/index.php?title=Main_Page), [SF.net](http://www.sf.net/) ("WinTin"), [BonSAI](http://www.mikekreuzer.com/bonsai.htm), [AyaNova](http://api.ayanova.com/AyaScript/index.htm) (service management software)...
+> Currently it is used worldwide for extending the applications functionality with scripting and as a general purpose scripting environment. It is used by both enthusiasts and by professional programmers. It found its way to nonprofit organizations (e.g. educational institutes) as well as to commercial organizations. These are just a few examples: [MediaPortal](http://www.team-mediaportal.com/), FlashDevelop, [K2 API](http://www.flashdevelop.org/wikidocs/index.php?title=Main_Page), [SF.net](http://www.sf.net/) ("WinTin"), [BonSAI](http://www.mikekreuzer.com/bonsai.htm), [AyaNova](http://api.ayanova.com/AyaScript/index.htm) (service management software)...
 
 In 15 April 2014 (10 years after the first public release) CS-Script has been re-released under MIT license and since then its source code is hosted by this site (CodePlex Git). At the time of creating this repository at CodePlex (first OS hosting) CS-Script has been downloaded **239,477** times world wide. And at the time of the first GitHub release the CodePlex downloads have reached **28,239**.
 
 At this site you will find:
 
 * [Source code](https://github.com/oleg-shilo/cs-script/branches) and [releases](https://github.com/oleg-shilo/cs-script/releases)
-* [Top-level documentation](https://github.com/oleg-shilo/cs-script/wiki/CS-Script-Overview)
+* [Top-level documentation](https://github.com/oleg-shilo/cs-script/wiki/CS-Script-Overview). 
 
-_For the in-depth online API reference documentation please visit [CS-Script Home Page](http://www.csscript.net/)._
+## How to use CS-Script resources
+* This very website (GitHub Wiki) is the best place to search for the latest documentation. Particularly regarding the hosted script execution as it is the most dynamic and actively changing part of the CS-Script interface/functionality. This is where you can find the most concise information about the mainstream features of CS-Script. It is also the place where you can ask the questions, make feature requests and report defects.
 
+* The in-depth [online documentation](http://www.csscript.net/Documentation.html) for the standalone execution is the most accurate and historically complete capture of the CS-Script evolution. Note that this documentation covers some topics that are no longer active/relevant (e.g. COM/ActiveX) or represent a pure-research effort (e.g. pre-execution script). This documentation is included in the offline form in the CS-Script downloadables as Script.chm file.
+ 
+* The all released packages (including NuGet) contain CSScriptLibrary.chm file, which is an offline documentation for the CSSCriptLibrary.dll assembly. This is the assembly that you need to uses if you need to host CS-Script engine in your application. While it is a true API (not user manual) documentation it is full of code samples that can be extremely useful during the development. This documentation is a SandCastle compiled version of the API XML documentation (CSCSriptLibrary.xml). Thus it is also immediately and fully available via your IDE like Notepad++ or Visual Studio.  
+
+* The easiest to access and the most vercitile form of documentation for CS-Script standalone execution is the help output of the script engine itself (cscs.exe). Just execute it with the `-?` or `-help` argument and it will print the whole help document. If csws.exe is used on Windows it will display the help file in the system default text viewer. You can also access individual help topics like syntax (CS-Script C# directives) and individual commands/arguments. 
+
+* It is recommended (but not required) that you use a good IDE when working with CS-Script. 
+  * Windows
+    * CS-Script [C# intellisense plugin](csscriptnpp.codeplex.com) for Notepad++  
+    * [CS-Script Tools](https://marketplace.visualstudio.com/items?itemName=OlegShilo.CS-ScriptToolsVS2012-15) Visual Studion extension.
+    * CS-Script Windows Explorer shell extensions that allows starting the execution, editing and debugging with a single right-click on the file script file in the explorer.
+  * Linux/Windows
+    * Sublime Text 3 plugin. This plugin delivers true intellisense experience and it is very similar to the CS-Script plugin for Notepad++. This plugin is still under development.  
+
+## Overview
 This documentation will provide a complete overview of CS-Script functionality but few code snippets below can give you a quick idea what CS-Script is about:
 
 ```C#
