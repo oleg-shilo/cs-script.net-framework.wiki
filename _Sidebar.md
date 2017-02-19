@@ -7,7 +7,7 @@
 * [[Standalone Script Execution]]  
   * [Hosting-control](https://github.com/oleg-shilo/cs-script/wiki/Hosting-control)
   * [[C#6.0 support]]
-  * [[CLI-User-Guide]]
+  * [[CLI - User Guide]]
 * [[CS-Script Runtime Environment (script reflection)]]
 * [[Performance, Caching and Concurrency]]
 * [[REPL, IDE and OS integration]]
