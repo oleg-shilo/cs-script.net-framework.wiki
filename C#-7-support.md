@@ -15,6 +15,20 @@ _Config Console_
 
 ![image](http://download-codeplex.sec.s-msft.com/Download?ProjectName=csscriptsource&DownloadId=1478966)
 
+Alternatively you can indicate using C# 7 syntax directly in script code:
+```C#
+//css_args -provider:%CSSCRIPT_DIR%\lib\CSSCodeProvider.v4.6.dll
+//css_ref %CSSCRIPT_DIR%\lib\Bin\Roslyn\System.ValueTuple.dll
+using System;
+
+class Script
+{
+    static public void Main()
+    {
+```
+
+***
+
 Unfortunately the default .NET compilers only provide support for C# 5. Both C# 6 and C# 7 syntax flavors are only supported via external compiling services Roslyn. 
 
 The default CS-Script distribution includes Roslyn services but they are not activated by default. You can enable them by activating CS-Script wrapper for Roslyn services `CSSCodeProvider.v4.6.dll`. The activation instructions are above in this section.   
