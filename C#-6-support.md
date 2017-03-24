@@ -1,6 +1,4 @@
-
-
-# Support for C#6.0 support
+# Support for C# 6 syntax
 _Note this page describes how to enable C# 6 support for standalone script execution. For the script hosting scenarios please see [[Hosted Script Execution]]._
 
 ## Usage
