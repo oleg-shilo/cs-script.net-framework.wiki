@@ -1,4 +1,4 @@
-# Support for C# 7 support
+# Support for C# 7 syntax
 _Note this page describes how to enable C# 6 support for standalone script execution (CLI)._ 
 
 ## Usage
