@@ -4,7 +4,7 @@ _Note this page describes how to enable C# 6 support for standalone script execu
 ## Usage
 Starting from v3.25.0 CS-Script does support execution of C# 7.0 scripts. 
 
-You can enable C#7 syntax support by setting CSSCodeProvider.v.4.6.dll as your CS-Script code provider. You can do this globally via command line interface (CLI) or via configuration console:
+You can enable C#7 syntax support by setting CSSCodeProvider.v4.6.dll as your CS-Script code provider. You can do this globally via command line interface (CLI) or via configuration console:
 
 _CLI_
 
