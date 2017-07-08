@@ -7,28 +7,18 @@ CS-Script deployment model exist in two distinctive distribution forms:
 Applicable for Windows, Linux, Mac. Basically it is an XCopy approach when yuo can bring on the target system CS-Script binaries that you need. Typically it is the script engine executable (_cscs.exe_). While you may also want to bring _CSSRoslynProvider.dll_ along but strictly speaking _cscs.exe_ is all you need ro run C#  scripts.
 
 * __*Complete*__<br> 
-Applicable for Windows only. This model involves much dipper integration with the host OS. It involves bringing the software package (7z archive) from [GitHub Releases folder](https://github.com/oleg-shilo/cs-script/releases) unpacking it and launching the config console (_css_config.exe_), which performs all necessary configuration steps. Alternatively you can perform a single step deployment via the [Chocolatey CS-Script package](https://chocolatey.org/packages/cs-script). The _Complete_ deployment/distro contains much more than CS-Script binaries (_Simple_ distro). It also includes: 
+Applicable for Windows only. This model involves much dipper integration with the host OS. It involves bringing the software package (7z archive) from [GitHub Releases folder](https://github.com/oleg-shilo/cs-script/releases) unpacking it and launching the config console (_css_config.exe_), which performs all necessary configuration steps. Alternatively you can perform a single step deployment via the [Chocolatey CS-Script package](https://chocolatey.org/packages/cs-script). The _Complete_ deployment/distro contains much more than CS-Script binaries (_Simple_ distro). It also includes some additional content: 
    <details>
-  <summary>Your header here! (Click to expand)</summary>
-  - Integration with OS: system path, envars, shell-extensions, default editor association<br>  
-  - GUI configuration console<br> 
-  - NuGet and Wsdl third-party tools<br>
-  - Collection of utility scripts<br>
-  - Binaries targeting legacy runtimes (e.g. .NET 3.5)<br>
-  - Complete set of Roslyn binaries<br>
-  - Intensive _Samples_ library<br> 
-  - Documentation<br> 
+  <summary>Click to expand</summary>
+  &nbsp;&nbsp;- Integration with OS: system path, envars, shell-extensions, default editor association<br>  
+  &nbsp;&nbsp;- GUI configuration console<br> 
+  &nbsp;&nbsp;- NuGet and Wsdl third-party tools<br>
+  &nbsp;&nbsp;- Collection of utility scripts<br>
+  &nbsp;&nbsp;- Binaries targeting legacy runtimes (e.g. .NET 3.5)<br>
+  &nbsp;&nbsp;- Complete set of Roslyn binaries<br>
+  &nbsp;&nbsp;- Intensive _Samples_ library<br> 
+  &nbsp;&nbsp;- Documentation<br> 
 </details>
-  * Integration with OS: system path, envars, shell-extensions, default editor association  
-  * GUI configuration console 
-  * NuGet and Wsdl third-party tools
-  * Collection of utility scripts
-  * Binaries targeting legacy runtimes (e.g. .NET 3.5)
-  * Complete set of Roslyn binaries
-  * Intensive _Samples_ library 
-  * Documentation 
-
-
 
 While _Complete_ distro contains many useful resources the _Simple_ one is what you would need in 90% of the cases. The script engine CLI is designed in such a way that it (single executable) can produce the minimal set of CS-Script documentation, samples and required configuration. The _Simple_ distro is applicable for all OSs and  
 
