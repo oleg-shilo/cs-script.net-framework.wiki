@@ -45,11 +45,15 @@ Description: Prints full information about the current CS-Script environment.
 ![](res/ver.gif)
 
 ----
-Command: _**commands**_
+Command: _**commands**_ 
 
-Syntax: `cscs -cmd` or `"cscs"`
+Syntax: `cscs -cmd` 
 
 Description: Prints list of supported commands (arguments).
+
+Syntax: `cscs -cmd ?` 
+
+Description: Prints description of an individual command.
 
 ![](res/cmd.gif)
 
