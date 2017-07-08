@@ -35,8 +35,20 @@ _**Create and execute sample script**_
 
   ![](res/sample.gif)
 
+__*Hints and tips*__
+
+- You can print the list of all supported access commands with `cscs -cmd`
+- You can access help for a specific command by typing `?` after the command (e.g. `cscs -syntax -?`)
+
+- You can print the whole overview of CS-Script specific C# directives with `cscs -syntax`
+
+- You can reference specific assembly the whole overview of CS-Script specific C# directives with `cscs -syntax`
+
 
 ## Command Line Interface
+_Note if this section does not cover the whole CLI but only highlights its most important elements. The whole CLI documentation can be generated with `cscs -?` command. You can also access its latest copy [here](https://github.com/oleg-shilo/cs-script/blob/master/help.txt)._ 
+
+----
 
 Command: _**version**_
 
