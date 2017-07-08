@@ -1,4 +1,4 @@
-# CS-Script - Command Line Interface
+## CS-Script - Command Line Interface
 
 As many other tools CS-Script provides an intensive command line interface that can be used from shell/terminal (e.g. Bash, PowerShell, command-prompt). This interface is particularly useful fo environments like Linux, where working from terminal is a predominate development approach.
 
