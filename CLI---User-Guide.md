@@ -18,25 +18,39 @@ Applicable for Windows only. This model involves much dipper integration with th
   &nbsp;&nbsp;- Complete set of Roslyn binaries<br>
   &nbsp;&nbsp;- Intensive _Samples_ library<br> 
   &nbsp;&nbsp;- Documentation<br> 
-</details><br>
-
-
+</details>
 While _Complete_ distro contains many useful resources the _Simple_ one is what you would need in 90% of the cases. The script engine CLI is designed in such a way that it (single executable) can produce the minimal set of CS-Script documentation, samples and required configuration. The _Simple_ distro is applicable for all OSs and as such it is perfect as a basic environment for a crash-course in CS-Script.
 
-----
 ## Quick Start
 
 _Note, if you are running CS-Script on Mono you will always need to supply the `mono` prefix for all commands: `mono cscs.exe -ver` instead of `cscs -ver`. However this contains all samples written in the short form for teh sake of simplicity._ 
 
-_**Create and execute sample script**_
+#### _Creating and execute sample script_
 
-  * `cscs -s` - prints sample script.
-  * `cscs -s > sample.cs` - redirects sample script content into _sample.cs_ file 
+  * `cscs -s` - prints sample script. For C# 7 sample use `-s:7` switch.  
+  * `cscs -s > sample.cs` - redirects sample script content into _sample.cs_ file. 
   * `cscs sample.cs` - execute _sample.cs_ file 
+
+_Produced sample.cs file_
+```C#
+using System;
+using System.Windows.Forms;
+
+class Script
+{
+    static void Main(string[] args)
+    {
+        for (int i = 0; i < args.Length; i++)
+            Console.WriteLine(args[i]);
+
+        MessageBox.Show("Just a test!");
+    }
+}
+```  
 
   ![](res/sample.gif)
 
-__*Hints and tips*__
+#### _Hints and tips_
 
 - You can print the list of all supported commands with `cscs -cmd`
 - You can access help for a specific command by typing `?` after the command (e.g. `cscs -syntax -?`)
@@ -47,7 +61,20 @@ __*Hints and tips*__
   - `//css_inc *` - [include/import another script](http://www.csscript.net/help/Importing_scripts.html)
   - `//css_nuget *` - [reference nuget package](http://www.csscript.net/help/script_nugets.html)
 
-----
+#### _C# 7 Support_
+CS-Script uses at runtime C# compiling infrastructure available with .NET/Mono. The highest supported C# syntax version available out of box is C# 5 on .NET and C# 6 on Mono. The support for C# 7 on both platforms is available via a separate compiling infrastructure - Roslyn. [Read more...](https://github.com/oleg-shilo/cs-script/blob/master/Source/CSSRoslynProvider/README.md)
+
+CS-Script integrates with Roslyn via special CS-Script code provider assembly [_CSSRoslynProvider.dll_](https://github.com/oleg-shilo/cs-script/tree/master/Source/Build)
+
+
+This is how you can enable CS-Script C# 7 support (Roslyn integration):
+* __On Mono:__<br>
+  Since Roslyn is a part of Mono you only need to place [_CSSRoslynProvider.dll_](https://github.com/oleg-shilo/cs-script/tree/master/Source/Build) in the same location where your _cscs.exe_ is.<br>
+  Alternatively specify the location of the provider dll in the global configuration as the `UseAlternativeCompiler` config value.   
+
+* __On .NET:__<br>
+  Roslyn is not a part of .NET binaries and it needs to be installed separately. CS-Script _Complete Distro_ includes Rolsyn and it is enabled by default on all fresh installations. If you need to enable Roslyn manually read about the procedure in this dedicated [guide](https://github.com/oleg-shilo/cs-script/wiki/C%23-7-support)
+
 
 ## Command Line Interface
 _Note, this section does not cover the whole CLI but only highlights its most important elements. The whole CLI documentation can be generated with `cscs -?` command. You can also access its latest copy [here](https://github.com/oleg-shilo/cs-script/blob/master/help.txt)._ 
@@ -76,13 +103,13 @@ Description: Prints description of an individual command.
 
 ![](res/cmd.gif)
 
+
+
+
+
+
 ----
-
-
-
-
-----
-_Under development_
+_Still Under Development_
 
 
   
