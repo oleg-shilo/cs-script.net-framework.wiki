@@ -16,7 +16,7 @@ Applicable for Windows only. This model involves much dipper integration with th
   * Complete set of Roslyn binaries
   * Intensive _Samples_ library 
   * Documentation 
-
+ 
 ...
 
 ----
