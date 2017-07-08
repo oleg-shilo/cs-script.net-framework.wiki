@@ -23,9 +23,10 @@ Applicable for Windows only. This model involves much dipper integration with th
 
 While _Complete_ distro contains many useful resources the _Simple_ one is what you would need in 90% of the cases. The script engine CLI is designed in such a way that it (single executable) can produce the minimal set of CS-Script documentation, samples and required configuration. The _Simple_ distro is applicable for all OSs and as such it is perfect as a basic environment for a crash-course in CS-Script.
 
+----
 ## Quick Start
 
-_Note if you are running CS-Script on Mono you will always need to supply the `mono` prefix for all commands: `mono cscs.exe -ver` instead of `cscs -ver`. However this contains all samples written in the short form for teh sake of simplicity._ 
+_Note, if you are running CS-Script on Mono you will always need to supply the `mono` prefix for all commands: `mono cscs.exe -ver` instead of `cscs -ver`. However this contains all samples written in the short form for teh sake of simplicity._ 
 
 _**Create and execute sample script**_
 
@@ -37,16 +38,19 @@ _**Create and execute sample script**_
 
 __*Hints and tips*__
 
-- You can print the list of all supported access commands with `cscs -cmd`
+- You can print the list of all supported commands with `cscs -cmd`
 - You can access help for a specific command by typing `?` after the command (e.g. `cscs -syntax -?`)
-
 - You can print the whole overview of CS-Script specific C# directives with `cscs -syntax`
 
-- You can reference specific assembly the whole overview of CS-Script specific C# directives with `cscs -syntax`
+- The most common/useful CS-Script directives for C# scripts are:
+  - `//css_ref *` - [reference assembly](http://www.csscript.net/help/using_.net_assemblies.html)
+  - `//css_inc *` - [include/import another script](http://www.csscript.net/help/Importing_scripts.html)
+  - `//css_nuget *` - [reference nuget package](http://www.csscript.net/help/script_nugets.html)
 
+----
 
 ## Command Line Interface
-_Note if this section does not cover the whole CLI but only highlights its most important elements. The whole CLI documentation can be generated with `cscs -?` command. You can also access its latest copy [here](https://github.com/oleg-shilo/cs-script/blob/master/help.txt)._ 
+_Note, this section does not cover the whole CLI but only highlights its most important elements. The whole CLI documentation can be generated with `cscs -?` command. You can also access its latest copy [here](https://github.com/oleg-shilo/cs-script/blob/master/help.txt)._ 
 
 ----
 
@@ -59,6 +63,7 @@ Description: Prints full information about the current CS-Script environment.
 ![](res/ver.gif)
 
 ----
+
 Command: _**commands**_ 
 
 Syntax: `cscs -cmd` 
@@ -73,7 +78,6 @@ Description: Prints description of an individual command.
 
 ----
 
-dsfsadf
 
 
 
