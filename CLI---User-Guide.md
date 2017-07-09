@@ -61,6 +61,12 @@ class Script
   - `//css_inc *` - [include/import another script](http://www.csscript.net/help/Importing_scripts.html)
   - `//css_nuget *` - [reference nuget package](http://www.csscript.net/help/script_nugets.html)
 
+- With the `-pc` switch you can define a _[precompiler script](http://www.csscript.net/help/precompilers.html)_ that allows pre-processing the primary script content prior its execution. Precompilation allows achieving pretty advanced functionality usually available in some advanced AOP framework. For example code decoration, macros unfolding etc.
+
+- Instead of passing arguments from the command line you specify them directly in the script code with `//css_args` directive.
+
+- The most frequently used command line arguments can be specified in the global configuration so they will be automatically added during an the execution for all scripts (e.g. suppressing warnings).
+
 #### _C# 7 Support_
 CS-Script uses at runtime C# compiling infrastructure available with .NET/Mono. The highest supported C# syntax version available out of box is C# 5 on .NET and C# 6 on Mono. The support for C# 7 on both platforms is available via a separate compiling infrastructure - Roslyn. [Read more...](https://github.com/oleg-shilo/cs-script/blob/master/Source/CSSRoslynProvider/README.md)
 
