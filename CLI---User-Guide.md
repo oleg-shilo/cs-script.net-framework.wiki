@@ -19,6 +19,7 @@ Applicable for Windows only. This model involves much dipper integration with th
   &nbsp;&nbsp;- Intensive _Samples_ library<br> 
   &nbsp;&nbsp;- Documentation<br> 
 </details>
+
 While _Complete_ distro contains many useful resources the _Simple_ one is what you would need in 90% of the cases. The script engine CLI is designed in such a way that it (single executable) can produce the minimal set of CS-Script documentation, samples and required configuration. The _Simple_ distro is applicable for all OSs and as such it is perfect as a basic environment for a crash-course in CS-Script.
 
 ## Quick Start
@@ -114,6 +115,46 @@ Description: Prints description of an individual command.
 
 ![](res/cmd.gif)
 
+----
+Syntax: `cscs -e <script_file>`
+
+Description: Compiles script into an application executable.
+
+![](res/exe.gif)
+----
+
+Syntax: `cscs -co:<options>`
+
+Description: Passes user specified options into C# compiler.
+
+The sample below demonstrates how to compile unsafe code. Any unsafe code requires passing `/unsafe` parameter to the C# compiler:
+
+```C#
+using System;
+using static dbg;
+
+unsafe void main()
+{
+    int i = 25;
+    SquarePtrParam(&i);
+    print(i);
+}
+
+unsafe void SquarePtrParam(int* p)
+{
+    *p *= *p;
+}
+```
+
+![](res/unsafe.gif)
+
+----
+
+Syntax: `cscs -ac`
+
+Syntax: `cscs -pc` 
+
+Syntax: `cscs -pvdr`
 
 
 
