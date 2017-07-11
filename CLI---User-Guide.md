@@ -150,7 +150,62 @@ unsafe void SquarePtrParam(int* p)
 
 ----
 
-Syntax: `cscs -ac`
+Syntax: `cscs -ac[:<0|1|2>]`
+
+Description: Decorates classless C# script code with a class definition prior the execution.
+
+```txt
+-ac    enables auto-class decoration (which might be disabled globally); 
+-ac:0  disables auto-class decoration (which might be enabled globally);
+-ac:1  same as as `-ac`
+-ac:2  same as '-ac' adn `-ac:1` but also injects break point enables at the start of the
+       user code (useful for IDEs);
+```         
+In this mode script engine automatically generates 'static entry point' class if the script doesn't define any.
+
+The engine inserts two "merged" unformatted lines of decoration code that define a class start and class end. The injected lines are clearly marked with the special line ending so they can be excluded from the line counting when classless code is handle by IDEs.
+
+```C#    
+using System;
+             
+void Main()
+{
+    Console.WriteLine("Hello World!";
+}
+```    
+Thus the code above will be decorated just before passing it to the C# compiler as below:
+
+<pre style="line-height:15px">
+using System;
+<div style="color: rgb(163,163,163);">
+public class ScriptClass { public static ///CS-Script auto-class generation
+</div>
+void Main()
+{
+    Console.WriteLine("Hello World!");
+}
+<div style="color: rgb(163,163,163);">
+} ///CS-Script auto-class generation
+</div>
+</pre>
+
+You can always test the decoration outcome with `-ac:out` switch:
+![](res/auto.gif) 
+
+Using an alternative 'instance entry point' is even more convenient (and reliable).
+The acceptable 'instance entry point' signatures are:
+```
+    void main()
+    void main(string[] args)
+    int main()
+    int main(string[] args)
+```
+
+Note, having any active code above entry point is acceptable though it complicates 
+the troubleshooting if such a code contains errors.
+(see http://www.csscript.net/help/AutoClass.html)
+
+----
 
 Syntax: `cscs -pc` 
 
