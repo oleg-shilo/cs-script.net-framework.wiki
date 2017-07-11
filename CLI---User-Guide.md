@@ -24,9 +24,9 @@ While _Complete_ distro contains many useful resources the _Simple_ one is what 
 
 ## Quick Start
 
-_Note, if you are running CS-Script on Mono you will always need to supply the `mono` prefix for all commands: `mono cscs.exe -ver` instead of `cscs -ver`. However this contains all samples written in the short form for teh sake of simplicity._ 
+_Note, if you are running CS-Script on Mono you will always need to supply the `mono` token for all commands: `mono cscs.exe -ver` instead of `cscs -ver`. However this document contains all samples written in the short form for the sake of simplicity._ 
 
-#### _Creating and execute sample script_
+#### _Creating and executing sample script_
 
   * `cscs -s` - prints sample script. For C# 7 sample use `-s:7` switch.  
   * `cscs -s > sample.cs` - redirects sample script content into _sample.cs_ file. 
@@ -54,10 +54,10 @@ class Script
 #### _Hints and tips_
 
 - You can print the list of all supported commands with `cscs -cmd`
-- You can access help for a specific command by typing `?` after the command (e.g. `cscs -syntax -?`)
+- You can access help for a specific command by typing `?` after the command name (e.g. `cscs -syntax -?`)
 - You can print the whole overview of CS-Script specific C# directives with `cscs -syntax`
 
-- The most common/useful CS-Script directives for C# scripts are:
+- The most common/useful CS-Script directives that you can specify directly in the script are:
   - `//css_ref *` - [reference assembly](http://www.csscript.net/help/using_.net_assemblies.html)
   - `//css_inc *` - [include/import another script](http://www.csscript.net/help/Importing_scripts.html)
   - `//css_nuget *` - [reference nuget package](http://www.csscript.net/help/script_nugets.html)
