@@ -150,7 +150,7 @@ unsafe void SquarePtrParam(int* p)
 
 ----
 
-Syntax: `cscs -ac[:<0|1|2>]`
+Syntax: `cscs -ac[:<0|1|2|out>]`
 
 Description: Decorates classless C# script code with a class definition prior the execution.
 
@@ -158,13 +158,14 @@ Description: Decorates classless C# script code with a class definition prior th
 -ac    enables auto-class decoration (which might be disabled globally); 
 -ac:0  disables auto-class decoration (which might be enabled globally);
 -ac:1  same as as `-ac`
--ac:2  same as '-ac' adn `-ac:1` but also injects break point enables at the start of the
+-ac:2  same as '-ac' and `-ac:1` but also injects break point enables at the start of the
        user code (useful for IDEs);
 ```         
 In this mode script engine automatically generates 'static entry point' class if the script doesn't define any.
 
-The engine inserts two "merged" unformatted lines of decoration code that define a class start and class end. The injected lines are clearly marked with the special line ending so they can be excluded from the line counting when classless code is handle by IDEs.
+The engine inserts two unformatted lines of decoration code that define a class start and class end. The injected lines are clearly marked with the special line ending so they can be excluded from the line counting when classless code is handle by IDEs.
 
+Classless script sample:
 ```C#    
 using System;
              
