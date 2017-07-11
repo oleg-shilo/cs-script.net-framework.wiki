@@ -204,7 +204,6 @@ The acceptable 'instance entry point' signatures are:
 
 Note, having any active code above entry point is acceptable though it complicates 
 the troubleshooting if such a code contains errors.
-(see http://www.csscript.net/help/AutoClass.html)
 
 ----
 
