@@ -93,7 +93,7 @@ _Note, this section does not cover the whole CLI but only highlights its most im
 
 ----
 
-Command: _**version**_
+#### Command: _**"version"**_
 
 Syntax: `cscs -ver` (or just `cscs`)
 
@@ -103,7 +103,7 @@ Description: Prints full information about the current CS-Script environment.
 
 ----
 
-Command: _**commands**_ 
+#### Command: _**"commands"**_ 
 
 Syntax: `cscs -cmd` 
 
@@ -116,13 +116,14 @@ Description: Prints description of an individual command.
 ![](res/cmd.gif)
 
 ----
+#### Command: _**"build executable"**_ 
 Syntax: `cscs -e <script_file>`
 
 Description: Compiles script into an application executable.
 
 ![](res/exe.gif)
 ----
-
+#### Command: _**"compiler options"**_ 
 Syntax: `cscs -co:<options>`
 
 Description: Passes user specified options into C# compiler.
@@ -149,7 +150,7 @@ unsafe void SquarePtrParam(int* p)
 ![](res/unsafe.gif)
 
 ----
-
+#### Command: _**"auto-class"**_ 
 Syntax: `cscs -ac[:<0|1|2|out>]`
 
 Description: Decorates classless C# script code with a class definition prior the execution.
@@ -204,6 +205,34 @@ The acceptable 'instance entry point' signatures are:
 
 Note, having any active code above entry point is acceptable though it complicates 
 the troubleshooting if such a code contains errors.
+
+By default CS-Script decorates the script by adding a class declaration statement to the start of the script routine and a class closing bracket to the end. This may have an unintended effect as any class declared in the script becomes a 'nested class'. While it is acceptable for practically all use-cases it may be undesired for just a few scenarios. For example, any class containing method extensions must be a top level static class, what conflicts with the auto-class decoration algorithm.
+
+The solution to this problem is to allow some user code to be protected from being included into
+auto-class decoration. User can achieve this by placing '//css_ac_end' statement into the code. Any user code below this statement will be excluded from the decoration and stay unchanged:
+
+```C#
+using System;
+using System.Linq;
+using System.Collections.Generic;
+using static dbg;
+
+void main()
+{
+    var words = "The quick brown fox jumps over the lazy dog".GetWords();
+    print(words);
+}
+
+//css_ac_end
+static class Extensions
+{
+    public static IEnumerable<string> GetWords(this string text)
+    {
+        return text.Split(".,;:?!\t\n\r ".ToCharArray())
+                   .Where(x => !string.IsNullOrWhiteSpace(x));
+    }
+}
+```
 
 ----
 
