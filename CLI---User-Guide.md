@@ -156,11 +156,13 @@ Syntax: `cscs -ac[:<0|1|2|out>]`
 Description: Decorates classless C# script code with a class definition prior the execution.
 
 ```txt
--ac    enables auto-class decoration (which might be disabled globally); 
--ac:0  disables auto-class decoration (which might be enabled globally);
--ac:1  same as as `-ac`
--ac:2  same as '-ac' and `-ac:1` but also injects break point enables at the start of the
-       user code (useful for IDEs);
+-ac      enables auto-class decoration (which might be disabled globally); 
+-ac:0    disables auto-class decoration (which might be enabled globally);
+-ac:1    same as as `-ac`
+-ac:2    same as '-ac' and `-ac:1` but also injects break point enables at the start of the
+         user code (useful for IDEs);
+-ac:out  prints auto-class decoration for a given script file. The argument must be 
+         followed by the path to script file.\n" +
 ```         
 In this mode script engine automatically generates 'static entry point' class if the script doesn't define any.
 
@@ -233,19 +235,24 @@ static class Extensions
     }
 }
 ```
-
+![](res/auto2.gif) 
 ----
 
+#### Command: _**"pre-compiler"**_ 
 Syntax: `cscs -pc` 
 
+. . . 
+
+#### Command: _**"code provider"**_ 
 Syntax: `cscs -pvdr`
 
+. . .
 
 
 
 
-----
-_Still Under Development_
+
+
 
 
   
