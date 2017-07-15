@@ -278,6 +278,8 @@ class Script
 }
 ```
 ![](res/pre.gif) 
+
+----
 . . . 
 
 #### Command: _**"code provider"**_ 
