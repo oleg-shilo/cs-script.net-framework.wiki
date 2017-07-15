@@ -105,28 +105,28 @@ Description: Prints full information about the current CS-Script environment.
 
 #### Command: _**"commands"**_ 
 
-Syntax: `cscs -cmd` 
+_Syntax:_ `cscs -cmd` 
 
-Description: Prints list of supported commands (arguments).
+_Description:_ Prints list of supported commands (arguments).
 
-Syntax: `cscs -cmd ?` 
+_Syntax:_ `cscs -cmd ?` 
 
-Description: Prints description of an individual command.
+_Description:_ Prints description of an individual command.
 
 ![](res/cmd.gif)
 
 ----
 #### Command: _**"build executable"**_ 
-Syntax: `cscs -e <script_file>`
+_Syntax:_ `cscs -e <script_file>`
 
 Description: Compiles script into an application executable.
 
 ![](res/exe.gif)
 ----
 #### Command: _**"compiler options"**_ 
-Syntax: `cscs -co:<options>`
+_Syntax:_ `cscs -co:<options> <script_file>`
 
-Description: Passes user specified options into C# compiler.
+_Description:_ Passes user specified options into C# compiler.
 
 The sample below demonstrates how to compile unsafe code. Any unsafe code requires passing `/unsafe` parameter to the C# compiler:
 
@@ -151,9 +151,9 @@ unsafe void SquarePtrParam(int* p)
 
 ----
 #### Command: _**"auto-class"**_ 
-Syntax: `cscs -ac[:<0|1|2|out>]`
+_Syntax:_ `cscs -ac[:<0|1|2|out>] <script_file>`
 
-Description: Decorates classless C# script code with a class definition prior the execution.
+_Description:_ Decorates classless C# script code with a class definition prior the execution.
 
 ```txt
 -ac      enables auto-class decoration (which might be disabled globally); 
@@ -236,11 +236,41 @@ static class Extensions
 }
 ```
 ![](res/auto2.gif) 
+
 ----
 
 #### Command: _**"pre-compiler"**_ 
-Syntax: `cscs -pc` 
+_Syntax:_ `cscs -pc:<precompiler_file> <script_file>`
 
+_Alias:_ `-precompiler[:<file 1>,<file N>]`
+
+_Description:_ Specifies custom precompiler. This can be either script or assembly file. If no file specified it prints the code template for the custom precompiler. The spacial value 'print' has the same effect (e.g. `cscs -pc:print`).
+
+There is a special reserved word 'nodefault' to be used as a file name. It instructs script engine to prevent loading any built-in precompilers like the one for removing shebang before the execution. (see http://www.csscript.net/help/precompilers.html)
+
+Script recompilation is a powerful feature somewhat similar to the C++ precompilation. It gives user an unrestricted ability to massage (modify) the source code just before it's fed to the compiler.The feature can be extremely valuable for adding the language features that are no directly available in C#. Anything from decrypting on-fly encrypted scripts to advanced DSL features. Thus, CS-Script uses built-in precompiler to decorate classless scripts with the class declaration on-fly ([auto-class feature](https://github.com/oleg-shilo/cs-script/wiki/CLI---User-Guide#command-auto-class))
+
+The following is a script sample that uses [heshdef.cs]:(https://github.com/oleg-shilo/cs-script/blob/master/Source/deployment/samples/Precompilers/AdvancedSamples/Precompilers/hashdef.cs) prcompiler to allow C++ style #DEFINE for C#:
+
+_Note, the sample uses `//cscs_pc` directive, which is a full equivalent of `-pc` CLI command that can be used directly from C# script._
+
+```C#
+//css_pc hashdef
+using System;
+
+#define PRINT Console.WriteLine
+#define USER Environment.UserName.GetHashCode()
+#define GRITTING $"Hello {USER}!"
+
+class Script
+{
+    static public void Main()
+    {
+        PRINT(GRITTING);
+    }
+}
+```
+![](res/pre.gif) 
 . . . 
 
 #### Command: _**"code provider"**_ 
