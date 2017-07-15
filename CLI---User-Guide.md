@@ -242,17 +242,24 @@ static class Extensions
 #### Command: _**"pre-compiler"**_ 
 _Syntax:_ `cscs -pc:<precompiler_file> <script_file>`
 
-_Alias:_ `-precompiler[:<file 1>,<file N>]`
+_Description:_ Specifies custom precompiler. This can be either script or assembly an file.
+(see http://www.csscript.net/help/precompilers.html)
 
-_Description:_ Specifies custom precompiler. This can be either script or assembly file. If no file specified it prints the code template for the custom precompiler. The spacial value 'print' has the same effect (e.g. `cscs -pc:print`).
+```
+-pc           - If no file specified it prints the code template for the custom precompiler.
+-pc:print     - Prints the code template for the custom precompiler.
+-pc:nodefault - Prevents loading any built-in precompilers. 
+                (E.g. The one for removing shebang before the execution. Auto-class precompiler 
+                - classless script decorator)
+-pc:<file 1>[,<file N>]
+              - Precompiles the script with the specified precompiler(s).
+```
 
-There is a special reserved word 'nodefault' to be used as a file name. It instructs script engine to prevent loading any built-in precompilers like the one for removing shebang before the execution. (see http://www.csscript.net/help/precompilers.html)
+Script recompilation is a powerful mechanism somewhat similar to the C++ precompilation. It gives user an unrestricted ability to massage (modify) the source code just before it's fed to the compiler. The feature can be extremely valuable for adding language features that are not directly available in C#. Anything from executing encrypted scripts to advanced DSL features. Thus, CS-Script itself uses a built-in precompiler to decorate classless scripts with the class declaration on-fly ([auto-class feature](https://github.com/oleg-shilo/cs-script/wiki/CLI---User-Guide#command-auto-class))
 
-Script recompilation is a powerful feature somewhat similar to the C++ precompilation. It gives user an unrestricted ability to massage (modify) the source code just before it's fed to the compiler.The feature can be extremely valuable for adding the language features that are no directly available in C#. Anything from decrypting on-fly encrypted scripts to advanced DSL features. Thus, CS-Script uses built-in precompiler to decorate classless scripts with the class declaration on-fly ([auto-class feature](https://github.com/oleg-shilo/cs-script/wiki/CLI---User-Guide#command-auto-class))
+The following is a script sample that uses [heshdef.cs](https://github.com/oleg-shilo/cs-script/blob/master/Source/deployment/samples/Precompilers/AdvancedSamples/Precompilers/hashdef.cs) prcompiler to support C++ style `#define` macros for C#:
 
-The following is a script sample that uses [heshdef.cs]:(https://github.com/oleg-shilo/cs-script/blob/master/Source/deployment/samples/Precompilers/AdvancedSamples/Precompilers/hashdef.cs) prcompiler to allow C++ style #DEFINE for C#:
-
-_Note, the sample uses `//cscs_pc` directive, which is a full equivalent of `-pc` CLI command that can be used directly from C# script._
+_Note, the sample uses `//css_pc` directive directly in the script C# code. This directive is a full equivalent of `-pc` CLI command._
 
 ```C#
 //css_pc hashdef
