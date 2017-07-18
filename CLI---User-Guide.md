@@ -116,17 +116,26 @@ _Description:_ Prints description of an individual command.
 ![](res/cmd.gif)
 
 ----
-#### Command: _**"build executable"**_ 
+#### Command: _**"build executable - EXE"**_ 
 _Syntax:_ `cscs -e <script_file>`
 
 Description: Compiles script into an application executable.
 
 ![](res/exe.gif)
+
+#### Command: _**"build class library - DLL"**_ 
+_Syntax:_ `cscs -cd <script_file>`
+
+Description: Compiles script into a class library assembly.
+
+![](res/dll.gif)
+
+
 ----
 #### Command: _**"compiler options"**_ 
 _Syntax:_ `cscs -co:<options> <script_file>`
 
-_Description:_ Passes user specified options into C# compiler.
+_Description:_ Passes user specified options into C# compiler. 
 
 The sample below demonstrates how to compile unsafe code. Any unsafe code requires passing `/unsafe` parameter to the C# compiler:
 
@@ -280,12 +289,76 @@ class Script
 ![](res/pre.gif) 
 
 ----
-. . . 
 
 #### Command: _**"code provider"**_ 
-Syntax: `cscs -pvdr`
+Syntax: `cscs -pvdr:<provider_file> <script_file>`
 
-. . .
+_Description:_ Executes script compiled with the specified custom compiler (_code provider_).
+
+By default CS-Script uses the default C# compiler implemented in _System.dll_. However CS-Script allows user to integrate any code compiler that can be exposed as `System.CodeDom.Compiler.ICodeCompiler`. And this is exactly how CS-Script supports C# 7 syntax, which is not supported by the CLR just out of box. 
+
+Thus CS-Script implements relatively simple adapter (_CSSRoslynProvider.dll_) that delegates the actual code compilation to Roslyn services. Such a compiler adapter can be specified either globally in the settings or as a command line argument for a script.     
+
+A 'code provider' is an ordinary assembly that implements public type with public static method `ICodeCompiler CreateCompiler(string sourceFile)`. The code below is a complete implementation of the "code provider" that creates an appropriate compiler for a file depending on the file extension. This provider allows execution of the scripts written in C#, VB.NET or JScript.NET syntax.  
+
+_provider.cs_
+```C#
+using System;
+using System.IO;
+using System.CodeDom.Compiler;
+using Microsoft.CSharp;
+using Microsoft.VisualBasic;
+using Microsoft.JScript;
+
+public class CSSCodeProvider
+{
+    static public ICodeCompiler CreateCompiler(string sourceFile)
+    {
+        string extension = Path.GetExtension(sourceFile).ToLower();
+
+        string errMsg = $"Alternative compiler for file extension {extension} cannot be created.";
+
+        try
+        {
+            switch (extension)
+            {
+                case ".cs": return new CSharpCodeProvider().CreateCompiler();
+                case ".vb": return new VBCodeProvider().CreateCompiler();
+                case ".js": return new JScriptCodeProvider().CreateCompiler();
+                default: throw new Exception(errMsg);
+            }
+        }
+        catch (Exception ex)
+        {
+            throw new Exception(errMsg, ex);
+        }
+    }
+}
+``` 
+The code provider above allows executing VB.NET scripts with CS-Script engine:
+
+_script.vb_
+```VB 
+Imports System
+Imports System.Windows.Forms
+
+Module Module1
+    Sub Main()
+        Console.WriteLine("Hello World! (VB)")
+    End Sub
+End Module
+```
+
+![](res/pvdr.gif) 
+
+_Hint: you may prefer to have the command line parameters being specified directly in the script. This is how you can do it in the VB code:_
+
+```VB
+' //css_args -pvdr:provider.dll
+' //css_ref System.Windows.Forms.dll
+Imports System
+```
+
 
 
 
