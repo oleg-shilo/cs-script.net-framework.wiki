@@ -303,35 +303,47 @@ A 'code provider' is an ordinary assembly that implements public type with publi
 
 _provider.cs_
 ```C#
+// CS-Script default ref assemblies are not processed so need to add them explicitly
+//css_ref System.Core  
 using System;
+using System.Collections;
+using System.Linq;
 using System.IO;
-using System.CodeDom.Compiler;
-using Microsoft.CSharp;
-using Microsoft.VisualBasic;
-using Microsoft.JScript;
+using System.Collections.Generic;
+using System.Text;
 
-public class CSSCodeProvider
+public class HashDefPrecompiler
 {
-    static public ICodeCompiler CreateCompiler(string sourceFile)
+    static public bool Compile(ref string code, string scriptFile, bool IsPrimaryScript, Hashtable context)
     {
-        string extension = Path.GetExtension(sourceFile).ToLower();
+        var hashDefs = new Dictionary<string, string>();
 
-        string errMsg = $"Alternative compiler for file extension {extension} cannot be created.";
+        var content = new StringBuilder();
 
-        try
-        {
-            switch (extension)
+        string line;
+
+        using (var sr = new StringReader(code))
+            while ((line = sr.ReadLine()) != null)
             {
-                case ".cs": return new CSharpCodeProvider().CreateCompiler();
-                case ".vb": return new VBCodeProvider().CreateCompiler();
-                case ".js": return new JScriptCodeProvider().CreateCompiler();
-                default: throw new Exception(errMsg);
+                if (line.Trim().StartsWith("#define ")) //#define <pattern> <replacement> 
+                {
+                    string[] tokens = line.Split(" ".ToCharArray(), 3, StringSplitOptions.RemoveEmptyEntries);
+
+                    if (tokens.Count() > 2)
+                    {
+                        hashDefs.Add(tokens[1], tokens[2]);
+                        content.AppendLine("//" + line);
+                        continue;
+                    }
+                }
+                content.AppendLine(line);
             }
-        }
-        catch (Exception ex)
-        {
-            throw new Exception(errMsg, ex);
-        }
+
+        code = content.ToString();
+        foreach (string key in hashDefs.Keys.Cast<string>().Reverse())
+            code = code.Replace(key, hashDefs[key]);
+
+        return true;
     }
 }
 ``` 
