@@ -1,14 +1,29 @@
---- under constructions ---
+### Manual installation
+- Ensure you have Mono v5.0.1 or higher.
 
-The following is a minimal set of instructions for preparing CS-Script running on Linux with full support for C# 7.
+- Copy binaries (_cscs.exe, CSSRoslynProvider.dll_) into `/usr/lib/cs-script/bin` (or `/usr/local/lib/cs-script/bin`). The binaries are available from the following GitHub locations:<br>
+    https://github.com/oleg-shilo/cs-script.vscode/blob/master/bin/CSSRoslynProvider.dll<br>
+    https://github.com/oleg-shilo/cs-script.vscode/blob/master/bin/cscs.exe
+
+- Add execute permissionto the script engine exectable: 
+    ```
+    sudo chmod +x /usr/lib/cs-script/bin/cscs.exe
+    ``` 
+- Create symlink to the script engine file: 
+    ```
+    sudo ln -s /usr/lib/cs-script/bin/cscs.exe /usr/bin/cscs
+    ```
+- Enable Roslyn: 
+    ```
+    sudo cscs -config:set:roslyn
+    ```
+
+The following is a few useful configuration settings for CS-Script on Linux.
   
 ```
-mono cscs.exe -config:create
-mono cscs.exe -config:set:UseAlternativeCompiler=CSSRoslynProvider.dll
-mono cscs.exe -config:set:DefaultRefAssemblies="System.Core.dll;System.dll;System.ValueTuple.dll"
-mono cscs.exe -config:set:SearchDirs=%MONO%/4.5/Facades
+sudo cscs -config:set:DefaultRefAssemblies=add:"System.ValueTuple.dll"
+sudo cscs -config:set:SearchDirs=add:%MONO%/4.5/Facades
 ```
 
-Ensure you have Mono v5.0.1 or higher and CSSRoslynProvider is present in the same folder where cscs.exe is. Both represent the minimal binary set required for CS-Script to work on Linux and support C#7. The files are currently available from VSCode repository:<br>
-https://github.com/oleg-shilo/cs-script.vscode/blob/master/bin/CSSRoslynProvider.dll<br>
-https://github.com/oleg-shilo/cs-script.vscode/blob/master/bin/cscs.exe
+### Apt-get installation
+--- under constructions ---
