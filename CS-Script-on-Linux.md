@@ -13,8 +13,8 @@ sudo cscs -update
     ```
     repo=http://oleg-shilo.github.io/cs-script/linux/ubuntu/; file=$(echo cs-script_)$(curl -L $repo/version.txt --silent)$(echo _all.deb); rm $file; wget $repo$file; sudo dpkg -i $file
     ```
-- Alternatively you can download the latest package (`cs-script_<max_ver>.deb`) from [cs-script/bin/linux/ubuntu/](https://github.com/oleg-shilo/cs-script/tree/master/docs/linux/ubuntu).<br> 
-  Install the package either by double-clicking the *.deb file or with `'sodo dpkg -i cs-script_*.deb'`.
+- Alternatively you can download the latest package (_cs-script&lt;max-ver&gt;.deb_) from [cs-script/bin/linux/ubuntu/](https://github.com/oleg-shilo/cs-script/tree/master/docs/linux/ubuntu).<br> 
+  Install the package either by double-clicking the _.deb_ file or with<br>`'sodo dpkg -i cs-script_*.deb'`.
 
 ### Apt-get installation
 --- under development ---
