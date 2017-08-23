@@ -1,4 +1,5 @@
-#### _Dependency_
+## Deploying CS-Script
+
 _CS-Script requires Mono v5.0.1 or higher.<br>Note that since Mono is hosted on the **custom** package repository it's not included into cs-scrip[t package as a dependency and you wil be required to install it manually with `'sudo apt-get install mono-complete'`. See [http://www.mono-project.com/download](http://www.mono-project.com/download) for details._
 <hr>
 Note, CS-Script has a built-in update functionality. For already installed CS-Script package you can always trigger updating with the `-update` switch:
@@ -8,7 +9,7 @@ sudo cscs -update
 ```
 
 ### Package installation (Ubuntu)
-- The GitHub repository hosts the universal package for any Ubuntu distro, add it with the following shell commands.
+- The GitHub repository hosts the universal package compatible with any Ubuntu distro, install it with the following shell command.
     ```
     repo=http://oleg-shilo.github.io/cs-script/linux/ubuntu/; file=$(echo cs-script_)$(curl -L $repo/version.txt --silent)$(echo _all.deb); rm $file; wget $repo$file; sudo dpkg -i $file
     ```
