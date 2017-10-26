@@ -3,6 +3,7 @@
 * [[CS Script Overview]]
 * [[Hosted Script Execution]]
   * [[Choosing Compiler Engine]]
+  * [[C# 7 support (hosted)]]
 * [[Standalone Script Execution]]  
   * [[C# 7 support]]
   * [[CS-Script on Linux]]
