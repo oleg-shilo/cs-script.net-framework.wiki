@@ -21,9 +21,10 @@ Though if you prefer to use either CS-Script.Native or CodeDom flavor of the eva
 Unfortunately Microsoft has stopped distributing its latest compilers with .NET and currently it is the only way they allow the latest compilers to be brought to the system.
 
 To simplify this you can just add one "CS-Script.RoslynProvider" package, which brings all dependencies that you might need. 
+
 Depending on your VS settings it can add the package as project reference or as package.config. 
 
-
+![](https://raw.githubusercontent.com/oleg-shilo/cs-script/master/Source/wiki/images/vs_nuget.gif)
 
 In both cases NuGet does not copy the compilers in your build (Release/Debug) folder thus you need carefully instruct CS-Script where to find Roslyn compilers (C#7 compiler). 
 
