@@ -125,3 +125,4 @@ Roslyn is another true in-memory compiler. It is fast (code evaluation only) and
 * All script types are compiled as nested classes.
 * Everything (e.g. class code) is compiled as a nested class with the parent class name "Submission#N" and the number-sign makes it extremely difficult to reference the type from other scripts
 
+Read this [discussion](https://github.com/oleg-shilo/cs-script/issues/91), which can give you ideas for the scripting performancec onsiderations. 
