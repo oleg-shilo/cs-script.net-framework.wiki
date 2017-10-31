@@ -47,7 +47,9 @@ The script engine always set some environment variables at startup:
 * `CSScriptRuntime` - version of the script engine.  
 * `CSScriptRuntimeLocation` - location of the script engine. 
 * `css_nuget` - location of the NuGet packages scripts can load/reference (applicable only for Windows)
+* `cscs_exe_dir`            - script engine directory
 ***
+_For the most accurate list of environment variables execute `cscs -help`_.
 
 More samples on how obtain the script name from the script can be found in the ReflectScript sample (&gt;cs-script&lt;\Samples\ReflectScript.cs).
 
