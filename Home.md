@@ -11,6 +11,8 @@ At this site you will find:
 * [Source code](https://github.com/oleg-shilo/cs-script/branches) and [releases](https://github.com/oleg-shilo/cs-script/releases)
 * [Top-level documentation](https://github.com/oleg-shilo/cs-script/wiki/CS-Script-Overview). 
 
+For the code samples you can browse the repository: https://github.com/oleg-shilo/cs-script/tree/master/Source/deployment/samples
+
 ## How to use CS-Script resources
 * This very website (GitHub Wiki) is the best place to search for the latest documentation. Particularly regarding the hosted script execution as it is the most dynamic and actively changing part of the CS-Script interface/functionality. This is where you can find the most concise information about the mainstream features of CS-Script. It is also the place where you can ask the questions, make feature requests and report defects.
 
