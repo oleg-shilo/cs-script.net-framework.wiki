@@ -3,11 +3,11 @@ _The content of this page is preliminary and is not applicable to any available 
 Adding CS-Script engine and Roslyn integration to the application.
 
 Add package (.NET Core)
-```ps
+```
 dotnet add package CS-Script.Core 
 ```
 Get package (.NET)
-```ps
+```
 Install-Package CS-Script.lib.Roslyn
 ```
 Executing the scripts. Selecting the engine is an optional step that is only required for _.NET (full)_ but not for _.NET Core_:
