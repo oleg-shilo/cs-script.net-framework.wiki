@@ -1,7 +1,7 @@
 ### CS-Script.Core
 This is the minimal package for hosting the script engine in .NET Core applications. 
 
-It is the only package that you need to have CS-Script running on any .NET Core application. The scripts are always executed with Roslyn. It is the only compilation engine available under .NET CO
+It is the only package that you need to have CS-Script running on any .NET Core application. The scripts are always executed with Roslyn. It is the only compilation engine available under .NET Core.
 
 **Content:**<br/> 
 &nbsp;&nbsp;&nbsp;&nbsp;CSScriprLib.dll<br/>
