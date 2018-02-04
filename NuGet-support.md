@@ -77,6 +77,7 @@ This is the complete package for hosting the script engine in .NET (full) applic
 ----
 
 ### CS-Script.lib
+This is the minimal package for referencing CS-Script engine from .NET (full) applications. It contains only the CS-Script class library `CSScriptLibrary.dll`.
 
 
 **Content:**<br/> 
@@ -84,5 +85,3 @@ This is the complete package for hosting the script engine in .NET (full) applic
 
 **Dependency:**<br/> 
 &nbsp;&nbsp;&nbsp;&nbsp;none<br/>
-
-
