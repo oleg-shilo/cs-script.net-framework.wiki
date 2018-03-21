@@ -62,6 +62,16 @@ class Script
   - `//css_inc *` - [include/import another script](http://www.csscript.net/help/Importing_scripts.html)
   - `//css_nuget *` - [reference nuget package](http://www.csscript.net/help/script_nugets.html)
 
+- When referencing external files with `//css_` directives (e.g. `//css_inc`) it is important to be aware about the way CS-Script resolves relative paths. 
+
+  If a relative file path is specified with a single-dot prefix it will be automatically converted into an absolute
+path with respect to the location of the file containing the directive being resolved. Otherwise it will be resolved with respect to the process _current directory_.
+
+   If for whatever reason it is preferred to always resolve path expression with respect to the parent script location you can configure the script engine to do it with the following command:
+   ```
+   cscs -config:set:ResolveRelativeFromParentScriptLocation=true
+   ```  
+
 - With the `-pc` switch you can define a _[precompiler script](http://www.csscript.net/help/precompilers.html)_ that allows pre-processing the primary script content prior its execution. Precompilation allows achieving pretty advanced functionality usually available in some advanced AOP framework. For example code decoration, macros unfolding etc.
 
 - Instead of passing arguments from the command line you specify them directly in the script code with `//css_args` [directive](http://www.csscript.net/help/Embedded_Arguments.html).
