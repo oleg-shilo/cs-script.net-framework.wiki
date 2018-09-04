@@ -174,12 +174,13 @@ _Syntax:_ `cscs -ac[:<0|1|2|out>] <script_file>`
 
 _Description:_ Decorates classless C# script code with a class definition prior the execution.
 
+You can also 
+
+
 ```txt
 -ac      enables auto-class decoration (which might be disabled globally); 
 -ac:0    disables auto-class decoration (which might be enabled globally);
 -ac:1    same as as `-ac`
--ac:2    same as '-ac' and `-ac:1` but also injects break point enables at the start of the
-         user code (useful for IDEs);
 -ac:out  prints auto-class decoration for a given script file. The argument must be 
          followed by the path to script file.\n" +
 ```         
@@ -224,8 +225,12 @@ The acceptable 'instance entry point' signatures are:
     int main(string[] args)
 ```
 
-Note, having any active code above entry point is acceptable though it complicates 
-the troubleshooting if such a code contains errors.
+The convention for the classless (auto-class) code structure is as follows:
+ - set of 'using' statements 
+ - classless 'main'  
+ - user code  
+ - optional `//css_ac_end` directive 
+ - optional user code that is not a subject of auto-class decoration
 
 By default CS-Script decorates the script by adding a class declaration statement to the start of the script routine and a class closing bracket to the end. This may have an unintended effect as any class declared in the script becomes a 'nested class'. While it is acceptable for practically all use-cases it may be undesired for just a few scenarios. For example, any class containing method extensions must be a top level static class, what conflicts with the auto-class decoration algorithm.
 
@@ -256,6 +261,34 @@ static class Extensions
 ```
 ![](res/auto2.gif) 
 
+You can also define auto-class by placing the auto-class directive in the script code: 
+
+`//css_autoclass [style]`
+
+Alias - //css_ac
+
+```C#
+//css_ac
+using System;
+ 
+void Main()
+{
+    Console.WriteLine("Hello World!");
+}
+```
+ 
+A special case of auto-class use case is a free style C# code that has no entry point 'main' at all:
+```C# 
+//css_ac freestyle
+using System;
+using System.IO;
+ 
+foreach (var file in Directory.GetFiles(@".\"))
+    Console.WriteLine(file);
+``` 
+Since it's problematic to reliable auto-detect free style auto-classes, they must be defined with the special parameter
+'freestyle' after the '//css_ac' directive.
+ 
 ----
 
 #### Command: _**"pre-compiler"**_ 
