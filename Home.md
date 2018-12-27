@@ -10,6 +10,7 @@ At this site you will find:
 
 * [Source code](https://github.com/oleg-shilo/cs-script/branches) and [releases](https://github.com/oleg-shilo/cs-script/releases)
 * [Top-level documentation](https://github.com/oleg-shilo/cs-script/wiki/CS-Script-Overview). 
+* [Legacy help pages](https://oleg-shilo.github.io/cs-script/help-legacy/root) - help content of the pre-MIT releases. Still relevant in many cases.
 
 For the code samples you can browse the repository: https://github.com/oleg-shilo/cs-script/tree/master/Source/deployment/samples
 
