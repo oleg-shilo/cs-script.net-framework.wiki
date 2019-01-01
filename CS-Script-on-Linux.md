@@ -11,9 +11,9 @@ sudo cscs -update
 ### Package installation (Ubuntu)
 - The GitHub repository hosts the universal package compatible with any Ubuntu distro, install it with the following shell command.
     ```
-    repo=http://oleg-shilo.github.io/cs-script/linux/ubuntu/; file=$(echo cs-script_)$(curl -L $repo/version.txt --silent)$(echo _all.deb); rm $file; wget $repo$file; sudo dpkg -i $file
+    repo=http://www.cs-script.net/cs-script/linux/ubuntu/; file=$(echo cs-script_)$(curl -L $repo/version.txt --silent)$(echo _all.deb); rm $file; wget $repo$file; sudo dpkg -i $file
     ```
-- Alternatively you can download the latest package (_cs-script&lt;max-ver&gt;.deb_) from [cs-script/bin/linux/ubuntu/](https://www.cs-script.net/cs-script/tree/master/docs/linux/ubuntu).<br> 
+- Alternatively you can download the latest package (_cs-script&lt;max-ver&gt;.deb_) from [cs-script/bin/linux/ubuntu/](https://github.com/oleg-shilo/cs-script/tree/master/docs/linux/ubuntu).<br> 
   Install the package either by double-clicking the _.deb_ file or with<br>`'sodo dpkg -i cs-script_*.deb'`.
 
 ### Apt-get installation
