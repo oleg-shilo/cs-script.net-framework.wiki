@@ -1,6 +1,6 @@
 _Note this page describes how to enable C# 7 support for hosted script execution._ 
 
-## Usage
+## Usage - CS-Script.Evaluator
 If you want to use C#7 syntax in your scripts you can just add `CS-Script.bin` or `CS-Script` (comes with code samples) to your project and you are ready to go. Though you will be have to use Roslyn evaluator for all your scripts:
 ```C#
 CSScript.EvaluatorConfig.Engine = EvaluatorEngine.Roslyn; 
@@ -16,6 +16,7 @@ var product = CSScript.Evaluator
 int result = product(3, 2);
 ```
 
+## Usage - CS-Script.Native
 Though if you prefer to use either CS-Script.Native or CodeDom flavor of the evaluator (`EvaluatorEngine.CodeDom`) then you need add a special NuGet package (provided by Microsoft) to your project - "Microsoft.Net.Compilers". 
 
 Unfortunately Microsoft has stopped distributing its latest compilers with .NET and currently it is the only way they allow the latest compilers to be brought to the system.
