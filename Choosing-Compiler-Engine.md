@@ -96,7 +96,9 @@ Mono is a true in-memory compiler. Fast, mature, reliable. The native interface 
 * It is mature. 
 * It is fast. Much faster than CodeDom as all operations are in-memory tasks.
 * It is light. Just a single dll (included in _CS-Script_ distro). 
+
 <u>_***Disadvantages***_</u>
+* Mono evaluator supports only a single source code module thus CS-Script code directives `//css_include` and `//css_import` have no effect on script execution.
 * The compiled scripts are in-memory assemblies. Meaning that they cannot be debugged. There is no any work around.
 * Mono Evaluator doesn't support C# 6 syntax (at least v4.0.0.0). There is no any work around.
 
@@ -120,6 +122,7 @@ Roslyn is another true in-memory compiler. It is fast (code evaluation only) and
   * You need to reference 6.5M of 8 assemblies in total(included in _CS-Script_ distro).
   * Compiling time is heavily affected by number of ref assemblies (Mono doesn't exhibit such a behavior)
 * The compiled scripts are in-memory assemblies. Meaning that they cannot be debugged. There is no any work around.
+* Roslyn evaluator supports only a single source code module thus CS-Script code directives `//css_include` and `//css_import` have no effect on script execution.
 * Script cannot have namespaces. There is no any work around.
 * The compiled scripts cannot be referenced by other scripts. The only work around it to reuse the same evaluator instance. 
 * All script types are compiled as nested classes.
