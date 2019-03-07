@@ -14,6 +14,8 @@ Install-Package CS-Script
 ``` 
 'CS-Script.bin' package contains only binaries (e.g. CSScriptLibrary.dll) and 'CS-Script' contains binaries and sample files. The code samples in this article are consistent with the samples distributed with the NuGet package.
 
+- _It is highly recommended that you analyze samples first as they demonstrate the indented use. If you prefer to access sample files online you can find them at this location: https://github.com/oleg-shilo/cs-script/tree/master/Source/NuGet/content/net46._
+
 CSScriptLibrary.dll is the actual assembly implementing _CS-Script_ as a class library. It is targeting .NET v4.0/4.5. However the package from the CodePlex Releases page always contains CSScriptLibrary.dll builds for earlier versions of .NET (&lt;cs-script&gt;\lib\Bin). 
 ***
 _**Setting up Evaluator**_
