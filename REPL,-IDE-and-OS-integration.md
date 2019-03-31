@@ -16,14 +16,16 @@ _Shell extensions_
 
 If you have CS-Script installed (e.g. with Chocolatey) you can just open any script file in visual Studio with CS-Script specific shell context menu:
 
-![image](http://download-codeplex.sec.s-msft.com/Download?ProjectName=csscriptsource&DownloadId=1546543) 
+![image](https://raw.githubusercontent.com/oleg-shilo/cs-script/master/Source/wiki/images/shell_ext.png) 
+
+Though you will need to install Windows Explorer extension [Shell-X](https://github.com/oleg-shilo/shell-x) (e.g. `choco install shell-x`)  
 
 The script file will not be just loaded in VS but the appropriate project infrastructure will be created on the fly. Thus you will be able to take advantage of the full power of VS and edit, execute and debug your script as any other C# code.
 
 _Visual Studio 'CS-Script Tools' extension_
 
-This extension deliveres the same experience as provided by shell extensions but without leaving Visual Sudio.
-See [Visual Studio Gallery page](https://visualstudiogallery.msdn.microsoft.com/e457e0bb-e89c-4775-8350-bce4ed533148) for more details. 
+This extension delivers the same experience as provided by shell extensions but without leaving Visual Sudio.
+See [Visual Studio Gallery page](https://marketplace.visualstudio.com/items?itemName=OlegShilo.CS-ScriptToolsVS2017) for more details. 
 
 <u>**Notepad++**</u>
 
@@ -37,8 +39,14 @@ The plugin home page contains plenty details about the product but to put it sim
 
 <u>_Project support_</u>:
 
-![image](http://download-codeplex.sec.s-msft.com/Download?ProjectName=csscriptnpp&DownloadId=817096)
+![image](https://raw.githubusercontent.com/oleg-shilo/cs-script.npp/master/wiki//npp_project_view.png)
 
 <u>_Intellisense_</u>:
 
-![image](http://csscript.net/npp/css_npp.gif)
+![image](https://raw.githubusercontent.com/oleg-shilo/cs-script.npp/master/wiki/css_npp.gif)
+
+<u>**Sublime Text 3**</u>
+
+Another great and light weight option is the [CS-Script extension for _Sublime Text_ editor](https://github.com/oleg-shilo/cs-script-sublime). The user experience is very similar to _Notepad++_: 
+
+![](https://github.com/oleg-shilo/cs-script-sublime/blob/master/images/main_image.gif)
