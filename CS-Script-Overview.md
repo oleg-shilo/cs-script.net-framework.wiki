@@ -60,7 +60,7 @@ Some of the important features of _CS-Script_ are:
 * Full integration with Windows, Visual Studio and Notepad++ (CS-Script extension for Notepad++ brings true _Intellisense_ to the 'peoples editor')
 * ...
 
-You can find all the details about the stand alone script execution in the online [documentation](http://csscript.net/help/Online/).
+You can find all the details about the stand alone script execution in the online [documentation](https://www.cs-script.net/cs-script/help-legacy/root//).
 
 The default _CS-Script_ distribution includes various components that make scripting a comfortable experience and yet it in may cases a single script engine file is sufficient for the scripting execution. 
 

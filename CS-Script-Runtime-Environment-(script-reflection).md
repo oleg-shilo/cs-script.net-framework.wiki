@@ -3,9 +3,9 @@ The script engine is a small runtime environment and as such it has some charact
 
 The information about location of the script can be vital for the scenarios that require deterministic knowledge about the location of the modules being executed. For example a script running Web server may need to service static Web content located in the same directory where the script is. Thus the Web server needs to map  the physical location to the virtual path. 
 
-Another example is a complicated custom assembly probing that needs to be done from script. In such case it's important to know the exact location of the script assembly even if it's not loaded as a memory copy. 
+Another example is a complicated custom assembly probing that needs to be done from script. In such case it's important to know the exact location of the script assembly even if it's not loaded as a memory copy.
 
-CS-Script stores the information about script related locations in _environment variables_, assembly metadata and global CLR object `CSSEnvironment`. Over the years of intensive use it became apparent that the low-dependency approaches (envvars and metadata) are more practical, easier to use and in fact more accurate. You can read in details about all aspects of the CS-Script Runtime [here](http://www.csscript.net/help/Environment.html) and this article will only describe the most common scenarios. 
+CS-Script stores the information about script related locations in _environment variables_, assembly metadata and global CLR object `CSSEnvironment`. Over the years of intensive use it became apparent that the low-dependency approaches (envvars and metadata) are more practical, easier to use and in fact more accurate. You can read in details about all aspects of the CS-Script Runtime [here](https://www.cs-script.net/cs-script/help-legacy/Environment.html) and this article will only describe the most common scenarios.
 
 # Solution
 ## Location of script file
@@ -52,4 +52,3 @@ The script engine always set some environment variables at startup:
 _For the most accurate list of environment variables execute `cscs -help`_.
 
 More samples on how obtain the script name from the script can be found in the ReflectScript sample (&gt;cs-script&lt;\Samples\ReflectScript.cs).
-

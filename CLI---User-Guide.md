@@ -58,9 +58,9 @@ class Script
 - You can print the whole overview of CS-Script specific C# directives with `cscs -syntax`
 
 - The most common/useful CS-Script directives that you can specify directly in the script are:
-  - `//css_ref *` - [reference assembly](http://www.csscript.net/help/using_.net_assemblies.html)
-  - `//css_inc *` - [include/import another script](http://www.csscript.net/help/Importing_scripts.html)
-  - `//css_nuget *` - [reference nuget package](http://www.csscript.net/help/script_nugets.html)
+  - `//css_ref *` - [reference assembly](https://www.cs-script.net/cs-script/help-legacy/using_.net_assemblies.html)
+  - `//css_inc *` - [include/import another script](https://www.cs-script.net/cs-script/help-legacy/Importing_scripts.html)
+  - `//css_nuget *` - [reference nuget package](https://www.cs-script.net/cs-script/help-legacy/script_nugets.html)
 
 - When referencing external files with `//css_` directives (e.g. `//css_inc`) it is important to be aware about the way CS-Script resolves relative paths. 
 
@@ -72,9 +72,9 @@ path with respect to the location of the file containing the directive being res
    cscs -config:set:ResolveRelativeFromParentScriptLocation=true
    ```  
 
-- With the `-pc` switch you can define a _[precompiler script](http://www.csscript.net/help/precompilers.html)_ that allows pre-processing the primary script content prior its execution. Precompilation allows achieving pretty advanced functionality usually available in some advanced AOP framework. For example code decoration, macros unfolding etc.
+- With the `-pc` switch you can define a _[precompiler script](https://www.cs-script.net/cs-script/help-legacy/precompilers.html)_ that allows pre-processing the primary script content prior its execution. Precompilation allows achieving pretty advanced functionality usually available in some advanced AOP framework. For example code decoration, macros unfolding etc.
 
-- Instead of passing arguments from the command line you specify them directly in the script code with `//css_args` [directive](http://www.csscript.net/help/Embedded_Arguments.html).
+- Instead of passing arguments from the command line you specify them directly in the script code with `//css_args` [directive](https://www.cs-script.net/cs-script/help-legacy/Embedded_Arguments.html).
 
 - The most frequently used command line arguments can be specified in the global configuration so they will be automatically added during an the execution for all scripts (e.g. suppressing warnings).
 
@@ -295,7 +295,7 @@ Since it's problematic to reliable auto-detect free style auto-classes, they mus
 _Syntax:_ `cscs -pc:<precompiler_file> <script_file>`
 
 _Description:_ Specifies custom precompiler. This can be either script or assembly an file.
-(see http://www.csscript.net/help/precompilers.html)
+(see https://www.cs-script.net/cs-script/help-legacy/precompilers.html)
 
 ```
 -pc           - If no file specified it prints the code template for the custom precompiler.

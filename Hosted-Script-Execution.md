@@ -1,7 +1,7 @@
 
 _Further reading:_ 
-* _[[Choosing Compiler Engine|Choosing Compiler Engine]]_   
-* _[Script Hosting Guideline](https://www.cs-script.net/cs-script/help-legacy/indexGuideline.html)_
+* _[[Choosing Compiler Engine|Choosing Compiler Engine]]_
+* _[Script Hosting Guideline](https://www.cs-script.net/cs-script/help-legacy/root/indexGuideline.html)_
 
 # Hosted script execution
 
@@ -10,23 +10,23 @@ _CS-Script_ can be hosted by any CLR application. The best way to bring scriptin
 ```
 Install-Package CS-Script.bin
 or
-Install-Package CS-Script 
+Install-Package CS-Script
 ``` 
 'CS-Script.bin' package contains only binaries (e.g. CSScriptLibrary.dll) and 'CS-Script' contains binaries and sample files. The code samples in this article are consistent with the samples distributed with the NuGet package.
 
 - _It is highly recommended that you analyze samples first as they demonstrate the indented use. If you prefer to access sample files online you can find them at this location: https://github.com/oleg-shilo/cs-script/tree/master/Source/NuGet/content/net46._
 
-CSScriptLibrary.dll is the actual assembly implementing _CS-Script_ as a class library. It is targeting .NET v4.0/4.5. However the package from the CodePlex Releases page always contains CSScriptLibrary.dll builds for earlier versions of .NET (&lt;cs-script&gt;\lib\Bin). 
+CSScriptLibrary.dll is the actual assembly implementing _CS-Script_ as a class library. It is targeting .NET v4.0/4.5. However the package from the CodePlex Releases page always contains CSScriptLibrary.dll builds for earlier versions of .NET (&lt;cs-script&gt;\lib\Bin).
 ***
 _**Setting up Evaluator**_
 
 Any application hosting _CS-Script_ engine can execute C# code containing either fully defined types or code fragments (e.g. methods). It is important to note that _CS-Script_ is neither a compiler nor evaluator. It is rather a runtime environment that relies for the code compilation by the standard compiling toolset available with any .NET or Mono installation. The first compiling services _CS-Script_ integrated was CodeDom. It is the very original compiler-as-service that was available starting from the first release of .NET. 
 
-While many may not consider CodeDom as 'true compiler-as-service', in reality, it actually is. The problem with CodeDom API is that it's inconvenient in require a great deal of manual runtime configuration. And it is exactly what _CS-Script_ is addressing. Later on some alternative proprietary compiler-as-service solutions became available. First Mono Evaluator and later Roslyn (currently still Beta). Both demonstrated a completely different approach towards what good scripting API should look like. Thus all three compiling platforms are mutually inconsistent and only partially overlapping in with respect to functionality. 
+While many may not consider CodeDom as 'true compiler-as-service', in reality, it actually is. The problem with CodeDom API is that it's inconvenient in require a great deal of manual runtime configuration. And it is exactly what _CS-Script_ is addressing. Later on some alternative proprietary compiler-as-service solutions became available. First Mono Evaluator and later Roslyn (currently still Beta). Both demonstrated a completely different approach towards what good scripting API should look like. Thus all three compiling platforms are mutually inconsistent and only partially overlapping in with respect to functionality.
 
 And this is where _CS-Script_ comes to the rescue. It provides one unified generic interface transparent to the underlying compiler technology. You can have your script code executed by ether of three supported compilers without affecting your hosting code.
 
-The code below demonstrates creating (compiling) a delegate. 
+The code below demonstrates creating (compiling) a delegate.
 
 ```C#
 var sqr = CSScript.Evaluator
@@ -74,7 +74,7 @@ Assembly script = CSScript.Evaluator
                                                  return a+b;
                                              }
                                          }");
-         
+
 ```
 
 Alternativelly you can compile code containing only method(s). In this case Evaluator will wrap the method code into a class definition with name ```DynamicClass```:
@@ -131,7 +131,7 @@ ICalc script = CSScript.Evaluator
                                                   return a+b;
                                               }
                                           }");
-      
+
 ```
 
 Evaluator also allows compiling method scripts into class-less delegates:
@@ -142,7 +142,7 @@ var sqr = CSScript.Evaluator
                                          {
                                              return a * a;
                                          }");
-int result = sqr(3); 
+int result = sqr(3);
 ```
 
 In the code above ```CreateDelegate``` returns ```MethodDelegate<T>```, which is semi-dynamic by nature. It is strongly typed by return type and dynamically typed (thanks to 'params') by method parameters:
@@ -198,7 +198,7 @@ dynamic script = evaluator.LoadCode(code);
 ```
 
 The code above is a pseudo code that is not particularly useful but it does demonstrates the referencing technique very well.
-Method ```ReferenceAssembliesFromCode``` is particularly interesting as it utilizes _CS-Script_ ability to analyse script code and find out what assemblies the script needs to reference. Read this [article](https://www.cs-script.net/cs-script/help-legacy/Using_.NET_assemblies.html) for more details. 
+Method ```ReferenceAssembliesFromCode``` is particularly interesting as it utilizes _CS-Script_ ability to analyse script code and find out what assemblies the script needs to reference. Read this [article](https://www.cs-script.net/cs-script/help-legacy/Using_.NET_assemblies.html) for more details.
 
 _**Asynchronous execution**_
 
@@ -269,20 +269,20 @@ The unloading extensions cover only a part of CSScript.Evaluator API. Some metho
 
 IEvaluator Methods | Supported in CodeDom/Mono/Roslyn 
 | --- | --- 
-CreateDelegate     |  yes                               
-| CreateDelegate<T>  |  yes                               
-| LoadCode<T>        |  yes                               
-| LoadCode           |  no<sup>1</sup>                           
-| LoadFile<T>        |  yes                               
-| LoadFile           |  no<sup>1</sup>                           
-| LoadMethod<T>      |  yes                               
-| LoadMethod         |  no<sup>1</sup>                           
-| LoadDelegate<T>    |  no<sup>2</sup>                           
-| CompileCode        |  not applicable<sup>3</sup>                
-| CompileMethod      |  not applicable<sup>3</sup>      
-          
-<sub>1 - The return type (transparent CLR proxy) by design is incompatible with invoking via 'dynamic'.<br/> 
-2 - The return type (Assembly) cannot be passed back to the caller domain as it is not serializable by design.<br/> 
+CreateDelegate     |  yes
+| CreateDelegate<T>  |  yes
+| LoadCode<T>        |  yes
+| LoadCode           |  no<sup>1</sup>
+| LoadFile<T>        |  yes
+| LoadFile           |  no<sup>1</sup>
+| LoadMethod<T>      |  yes
+| LoadMethod         |  no<sup>1</sup>
+| LoadDelegate<T>    |  no<sup>2</sup>
+| CompileCode        |  not applicable<sup>3</sup>
+| CompileMethod      |  not applicable<sup>3</sup>
+
+<sub>1 - The return type (transparent CLR proxy) by design is incompatible with invoking via 'dynamic'.<br/>
+2 - The return type (Assembly) cannot be passed back to the caller domain as it is not serializable by design.<br/>
 3 - If supported, will require emitting a proxy delegate into the called domain defeating the purpose of not loading anything to the caller domain.</sub>
 
 Note that working with remote AppDomains always (even without scripting) has performance penalties for any objects crossing AppDomain boundaries and emitting transparent proxies. In some cases it may still be acceptable but not if Roslyn is used as a compiler technology. Roslyn services have an enormous loading overhead (anything between 3-5 seconds). Even such a long delay can be OK if it happens only on first load (non-unloading scenario) but when unloading is used Roslyn initializes itself every single time the script is executed. There is a good chance it will improve when Roslyn scripting is out of beta but currently (Feb 2016) Roslyn is just not practical enough for script unloading scenarios.  

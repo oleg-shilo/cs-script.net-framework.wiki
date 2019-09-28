@@ -72,7 +72,7 @@ CodeDom is all about dynamically emitting the assemblies defined by collection o
 * The most important one: CodeDom emits file-based assemblies. Meaning that it also generates debug symbols. This in turn allows debugging the scripts.
 * By being native part of the _CS-Script_ engine CodeDom supports all _CS-Script_ code directives (e.g. //css_include). 
 * The compiled scripts assemblies can be referenced by other scripts (thanks to the file-based assemblies).
-* Compiler loading is subject of _CS-Script_ dependency-injection policy thus you can take advantage of the '[Alternative Compiler](http://www.csscript.net/help/Alternative_Compilers.html)' feature. Meaning that it is possible to evaluate the script written in non-C# syntax (e.g. VB). 
+* Compiler loading is subject of _CS-Script_ dependency-injection policy thus you can take advantage of the '[Alternative Compiler](https://www.cs-script.net/cs-script/help-legacy/Alternative_Compilers.html)' feature. Meaning that it is possible to evaluate the script written in non-C# syntax (e.g. VB). 
 * All scripts are automatically subject of _CS-Script_ caching. This prevents script code being compiled more than once. Doesn't matter how many times you execute the script a given unique script code will always be evaluated only once. This in turn leads to an enormous performance bust. But of course it is the case only if the scripts are being executed multiple times are not changed between executions.   
 
 <u>_***Disdvantages***_</u>
