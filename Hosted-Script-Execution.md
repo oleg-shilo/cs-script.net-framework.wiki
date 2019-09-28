@@ -1,7 +1,7 @@
 
 _Further reading:_ 
 * _[[Choosing Compiler Engine|Choosing Compiler Engine]]_   
-* _[Script Hosting Guideline](http://www.csscript.net/help/Online/indexGuideline.html)_
+* _[Script Hosting Guideline](https://www.cs-script.net/cs-script/help-legacy/indexGuideline.html)_
 
 # Hosted script execution
 
@@ -186,19 +186,19 @@ string code = "<some C# code>";
 evaluator.Reset(false); //clear all ref assemblies
 
 evaluator.ReferenceAssembly(Assembly.GetExecutingAssembly())
-         .ReferenceAssembly(@"c:\some_dir\myAsm.dll")                         
-         .ReferenceAssemblyByName("System.Xml")                         
+         .ReferenceAssembly(@"c:\some_dir\myAsm.dll")
+         .ReferenceAssemblyByName("System.Xml")
          .ReferenceAssemblyByNamespace("System.Windows.Forms")
-         .ReferenceAssemblyOf(this)                         
-         .ReferenceAssemblyOf<string>()                         
+         .ReferenceAssemblyOf(this)
+         .ReferenceAssemblyOf<string>()
          .ReferenceAssembliesFromCode(code)
          .ReferenceDomainAssemblies();  
-         
+
 dynamic script = evaluator.LoadCode(code);
 ```
 
 The code above is a pseudo code that is not particularly useful but it does demonstrates the referencing technique very well.
-Method ```ReferenceAssembliesFromCode``` is particularly interesting as it utilizes _CS-Script_ ability to analyse script code and find out what assemblies the script needs to reference. Read this [article](http://csscript.net/help/Using_.NET_assemblies.html) for more details. 
+Method ```ReferenceAssembliesFromCode``` is particularly interesting as it utilizes _CS-Script_ ability to analyse script code and find out what assemblies the script needs to reference. Read this [article](https://www.cs-script.net/cs-script/help-legacy/Using_.NET_assemblies.html) for more details. 
 
 _**Asynchronous execution**_
 
@@ -220,7 +220,7 @@ async void button_Click(object sender, EventArgs e)
 
 _**Maintainability**_
 
-While all three supported compiling services normalized via Evaluator interface some of the critical features only available via dedicated Evaluators. Thus CodeDom Evaluator is a 'champion' of all compilers as no others can match its flexibility. Thus it is the only compiler platform that supports script debugging:     
+While all three supported compiling services normalized via Evaluator interface some of the critical features only available via dedicated Evaluators. Thus CodeDom Evaluator is a 'champion' of all compilers as no others can match its flexibility. Thus it is the only compiler platform that supports script debugging:
 
 ```C#
 CSScript.EvaluatorConfig.DebugBuild = true;

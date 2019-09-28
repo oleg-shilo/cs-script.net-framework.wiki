@@ -1,6 +1,6 @@
 # Hosting control
 
-When it comes to the controlling what hosting runtime is to be used for the script execution it can be tricky. The script launcher (engine) is a managed application and as such it will adhere to the CLR version it was compiled against. CS-Script allows user to specify the desired hosting options directly in the script and the script engine can dynamically relaunch the script under the desired CLR. The hosting code directive is `//css_host` and it is documented here: http://www.csscript.net/help/hosting_control.html
+When it comes to the controlling what hosting runtime is to be used for the script execution it can be tricky. The script launcher (engine) is a managed application and as such it will adhere to the CLR version it was compiled against. CS-Script allows user to specify the desired hosting options directly in the script and the script engine can dynamically relaunch the script under the desired CLR. The hosting code directive is `//css_host` and it is documented here: https://www.cs-script.net/cs-script/help-legacy/hosting_control.html
 
 While //css_host works very well in most of the cases it can impose some inconveniences (e.g. debugging). Thus you may also consider creating your own surrogate host compiled for your CPU type. It is in fact incredibly simple:
 
