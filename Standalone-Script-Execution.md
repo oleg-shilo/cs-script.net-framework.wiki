@@ -1,11 +1,11 @@
 
 _Further reading:_ 
-* _[Online Documentation](http://www.csscript.net/help/Online/)_
+* _[Online Documentation](https://www.cs-script.net/cs-script/help-legacy/root/)_
 
 # Script stand alone execution
-_Script stand alone execution is the most mature and stable part of CS-Script feature set. Thus the major online documentation has been written quite some time ago and while it may currently have some referencing discrepancies (e.g. VS2012 instead of VS2015) it is still an accurate primary source of CS-Script knowledge. This Wiki article on the other hand is the most concise and concentrated description of the relevant content and in many cases it will be fully sufficient for majority of the readers. In all other cases please refer to the primary [Documentation online](http://csscript.net/help/Online/)._ 
+_Script stand alone execution is the most mature and stable part of CS-Script feature set. Thus the major online documentation has been written quite some time ago and while it may currently have some referencing discrepancies (e.g. VS2012 instead of VS2015) it is still an accurate primary source of CS-Script knowledge. This Wiki article on the other hand is the most concise and concentrated description of the relevant content and in many cases it will be fully sufficient for majority of the readers. In all other cases please refer to the primary [Documentation online](https://www.cs-script.net/cs-script/help-legacy/root/)._
 
-_CS-Script_ allows a direct single step execution of files containing ECMA-compliant C# code. 
+_CS-Script_ allows a direct single step execution of files containing ECMA-compliant C# code.
 Canonical _Hello World_ script:
 ```C#
 using System;
@@ -78,19 +78,19 @@ void main()
 }
 ```
 
-Set of supported directives is very small set of commend. The full description with code samples can be found [here](http://csscript.net/help/Directives.html). 
+Set of supported directives is very small set of commend. The full description with code samples can be found [here](https://www.cs-script.net/cs-script/help-legacy/Directives.html). 
 
 The following is a set of the most useful directives: 
 
-[//css_inc](http://csscript.net/help/Importing_scripts.html) - import/include another C# script (similar to C++ #include).</br>
+[//css_inc](https://www.cs-script.net/cs-script/help-legacy/Importing_scripts.html) - import/include another C# script (similar to C++ #include).</br>
 
-[//css_ref](http://csscript.net/help/Using_.NET_assemblies.html) - reference .NET assembly.</br>
+[//css_ref](https://www.cs-script.net/cs-script/help-legacy/Using_.NET_assemblies.html) - reference .NET assembly.</br>
 
-[//css_args](http://csscript.net/help/Embedded_Arguments.html) - provide startup arguments.</br>
+[//css_args](https://www.cs-script.net/cs-script/help-legacy/Embedded_Arguments.html) - provide startup arguments.</br>
 
-[//css_dir](http://csscript.net/help/Adding_Searchdirs.html) - set additional probing directories for dependency scripts and assemblies.</br>
+[//css_dir](https://www.cs-script.net/cs-script/help-legacy/Adding_Searchdirs.html) - set additional probing directories for dependency scripts and assemblies.</br>
 
-[//css_nuget](http://csscript.net/help/script_nugets.html) - reference (and download if not present) NuGet package.
+[//css_nuget](https://www.cs-script.net/cs-script/help-legacy/script_nugets.html) - reference (and download if not present) NuGet package.
 
 Note, due to the fact that Microsoft stopped distributing the latest C# compiler with it's .NET deployment, support for C# 6.0 syntax requires one extra step to be done. You will need to indicate the location of the Roslyn compiler (deployed with _CS-Script_) either globally or per-script. Read more about it [here](http://csscriptsource.codeplex.com/wikipage?title=.NET%204.6%20Support). 
 
