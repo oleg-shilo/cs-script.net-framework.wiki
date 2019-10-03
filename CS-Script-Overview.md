@@ -1,4 +1,4 @@
-_This top-level Wiki documentation in most of the cases is fully sufficient for the development with CS-Script. It reflects the current state of CS-Script and all most recent API changes. Though in some cases (e.g. legacy topics) you may find useful to consult the [online documentation](http://www.csscript.net/Documentation.html) on the [CS-Script Home Page](http://www.csscript.net/). The online help content can also be downloaded form [Releases page](https://csscriptsource.codeplex.com/releases)._
+_This top-level Wiki documentation in most of the cases is fully sufficient for the development with CS-Script. It reflects the current state of CS-Script and all most recent API changes. Though in some cases (e.g. legacy topics) you may find useful to consult the [online documentation](https://www.cs-script.net/cs-script/help-legacy/root/) on the [CS-Script Home Page](http://www.cs-script.net/). 
 ***
 _Further reading:_ 
 * _[[Hosted Script Execution|Hosted Script Execution]]_   
