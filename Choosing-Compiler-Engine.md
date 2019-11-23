@@ -59,6 +59,9 @@ This page is dedicated to the detailed analysis of the all aspects of hosting ma
 <sub>5 - supported only assembly referencing and probing directories but no any other directives (no multi file scripting)<br/></sub>
 <sub>6 - supported via IEvaluator Extension methods<br/></sub> 
         
+_Note, when debugging with eavaluators, you need to enable generation of debug symbols explicitly:_<br>
+`CSScript.EvaluatorConfig.DebugBuild = true;`
+            
 ### CodeDom compiler
 ```C#
 CSScript.EvaluatorConfig.Engine = EvaluatorEngine.CodeDom;
@@ -99,7 +102,6 @@ Mono is a true in-memory compiler. Fast, mature, reliable. The native interface 
 
 <u>_***Disadvantages***_</u>
 * Mono evaluator supports only a single source code module thus CS-Script code directives `//css_include` and `//css_import` have no effect on script execution.
-* The compiled scripts are in-memory assemblies. Meaning that they cannot be debugged. There is no any work around.
 * Mono Evaluator doesn't support C# 6 syntax (at least v4.0.0.0). There is no any work around.
 
 ### Roslyn compiler
