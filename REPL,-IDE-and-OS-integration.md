@@ -22,7 +22,7 @@ And then configure it to handle *.cs files by copying the content of the `<CS-Sc
  
 ![image](https://raw.githubusercontent.com/oleg-shilo/cs-script/master/Source/wiki/images/shell_ext.png) 
 
-- _[Shell-X](https://github.com/oleg-shilo/shell-x) was a part of CS-Script installation for quite some time but now it is an individual product for generic Windows Explorer extensions. If you need to delete old version of shell extensions installed with the old version of CS-Script then you can do it by executing ``<CS-Scrip>\lib\ShellExtensions\Template\CS-Script\uninstall.bat` file_
+- _[Shell-X](https://github.com/oleg-shilo/shell-x) was a part of CS-Script installation for quite some time but now it is an individual product for generic Windows Explorer extensions. If you need to delete old version of shell extensions (installed with the old version of CS-Script) then you can do it by executing ``<CS-Scrip>\lib\ShellExtensions\Template\CS-Script\uninstall.bat` file_
 
 The script file will not be just loaded in VS but the appropriate project infrastructure will be created on the fly. Thus you will be able to take advantage of the full power of VS and edit, execute and debug your script as any other C# code.
 
