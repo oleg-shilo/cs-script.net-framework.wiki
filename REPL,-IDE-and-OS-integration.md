@@ -20,7 +20,9 @@ choco install shell-x
 ```
 And then configure it to handle *.cs files by copying the content of the `<CS-Scrip>\lib\ShellExtensions\Template` folder to the `C:\Users\<user>\AppData\Roaming\shell-x\cs\01.CS-Script`folder. This will create `CS-Script` menu item in your explorer when you right-click any *.cs file.
  
-![image](https://raw.githubusercontent.com/oleg-shilo/cs-script/master/Source/wiki/images/shell_ext.png) 
+![image](https://raw.githubusercontent.com/oleg-shilo/cs-script/master/Source/wiki/res/shell_ext.png) 
+
+
 
 - _[Shell-X](https://github.com/oleg-shilo/shell-x) was a part of CS-Script installation for quite some time but now it is an individual product for generic Windows Explorer extensions. If you need to delete old version of shell extensions (installed with the old version of CS-Script) then you can do it by executing `<CS-Scrip>\lib\ShellExtensions\Template\CS-Script\uninstall.bat` file_
 
