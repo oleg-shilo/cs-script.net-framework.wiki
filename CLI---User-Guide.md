@@ -7,7 +7,7 @@ CS-Script deployment model exist in two distinctive distribution forms:
 Applicable for Windows, Linux, Mac. Basically it is an XCopy approach when yuo can bring on the target system CS-Script binaries that you need. Typically it is the script engine executable (_cscs.exe_). While you may also want to bring _CSSRoslynProvider.dll_ along but strictly speaking _cscs.exe_ is all you need ro run C#  scripts.
 
 * __*Complete*__<br> 
-Applicable for Windows only. This model involves much dipper integration with the host OS. It involves bringing the software package (7z archive) from [GitHub Releases folder](https://github.com/oleg-shilo/cs-script/releases) unpacking it and launching the config console (_css_config.exe_), which performs all necessary configuration steps. Alternatively you can perform a single step deployment via the [Chocolatey CS-Script package](https://chocolatey.org/packages/cs-script). The _Complete_ deployment/distro contains much more than CS-Script binaries (_Simple_ distro). It also includes extra utilities and binaries targeting various rintimes and the documentation.
+Applicable for Windows only. This model involves much deeper integration with the host OS. It involves bringing the software package (7z archive) from [GitHub Releases folder](https://github.com/oleg-shilo/cs-script.net-framework/releases), unpacking it and launching the config console (_css_config.exe_), which performs all necessary configuration steps. Alternatively, you can perform a single-step deployment via the [Chocolatey CS-Script package](https://chocolatey.org/packages/cs-script). The _Complete_ deployment/distro contains much more than CS-Script binaries (_Simple_ distro). It also includes extra utilities and binaries targeting various rintimes and the documentation.
    <details>
   <summary>Full distro content (click to expand)</summary>
   &nbsp;&nbsp;- Integration with OS: system path, envars, shell-extensions, default editor association<br>  
@@ -58,9 +58,9 @@ class Script
 - You can print the whole overview of CS-Script specific C# directives with `cscs -syntax`
 
 - The most common/useful CS-Script directives that you can specify directly in the script are:
-  - `//css_ref *` - [reference assembly](https://www.cs-script.net/cs-script/help-legacy/using_.net_assemblies.html)
-  - `//css_inc *` - [include/import another script](https://www.cs-script.net/cs-script/help-legacy/Importing_scripts.html)
-  - `//css_nuget *` - [reference nuget package](https://www.cs-script.net/cs-script/help-legacy/script_nugets.html)
+  - `//css_ref *` - [reference assembly](https://www.cs-script.net/cs-script.net-framework/help-legacy/using_.net_assemblies.html)
+  - `//css_inc *` - [include/import another script](https://www.cs-script.net/cs-script.net-framework/help-legacy/Importing_scripts.html)
+  - `//css_nuget *` - [reference nuget package](https://www.cs-script.net/cs-script.net-framework/help-legacy/script_nugets.html)
 
 - When referencing external files with `//css_` directives (e.g. `//css_inc`) it is important to be aware about the way CS-Script resolves relative paths. 
 
@@ -72,9 +72,9 @@ path with respect to the location of the file containing the directive being res
    cscs -config:set:ResolveRelativeFromParentScriptLocation=true
    ```  
 
-- With the `-pc` switch you can define a _[precompiler script](https://www.cs-script.net/cs-script/help-legacy/precompilers.html)_ that allows pre-processing the primary script content prior its execution. Precompilation allows achieving pretty advanced functionality usually available in some advanced AOP framework. For example code decoration, macros unfolding etc.
+- With the `-pc` switch you can define a _[precompiler script](https://www.cs-script.net/cs-script.net-framework/help-legacy/precompilers.html)_ that allows pre-processing the primary script content prior its execution. Precompilation allows achieving pretty advanced functionality usually available in some advanced AOP framework. For example code decoration, macros unfolding etc.
 
-- Instead of passing arguments from the command line you specify them directly in the script code with `//css_args` [directive](https://www.cs-script.net/cs-script/help-legacy/Embedded_Arguments.html).
+- Instead of passing arguments from the command line you specify them directly in the script code with `//css_args` [directive](https://www.cs-script.net/cs-script.net-framework/help-legacy/Embedded_Arguments.html).
 
 - The most frequently used command line arguments can be specified in the global configuration so they will be automatically added during an the execution for all scripts (e.g. suppressing warnings).
 
@@ -84,22 +84,22 @@ path with respect to the location of the file containing the directive being res
   ``` 
 
 #### _C# 7 Support_
-CS-Script uses at runtime C# compiling infrastructure available with .NET/Mono. The highest supported C# syntax version available out of box is C# 5 on .NET and C# 6 on Mono. The support for C# 7 on both platforms is available via a separate compiling infrastructure - Roslyn. [Read more...](https://github.com/oleg-shilo/cs-script/blob/master/Source/CSSRoslynProvider/README.md)
+CS-Script uses at runtime C# compiling infrastructure available with .NET/Mono. The highest supported C# syntax version available out of box is C# 5 on .NET and C# 6 on Mono. The support for C# 7 on both platforms is available via a separate compiling infrastructure - Roslyn. [Read more...](https://github.com/oleg-shilo/cs-script.net-framework/blob/master/Source/CSSRoslynProvider/README.md)
 
-CS-Script integrates with Roslyn via special CS-Script code provider assembly [_CSSRoslynProvider.dll_](https://github.com/oleg-shilo/cs-script/tree/master/Source/Build)
+CS-Script integrates with Roslyn via special CS-Script code provider assembly [_CSSRoslynProvider.dll_](https://github.com/oleg-shilo/cs-script.net-framework/tree/master/Source/CSSRoslynProvider)
 
 
 This is how you can enable CS-Script C# 7 support (Roslyn integration):
 * __On Mono:__<br>
-  Since Roslyn is a part of Mono you only need to place [_CSSRoslynProvider.dll_](https://github.com/oleg-shilo/cs-script/tree/master/Source/Build) in the same location where your _cscs.exe_ is.<br>
+  Since Roslyn is a part of Mono you only need to place [_CSSRoslynProvider.dll_](https://github.com/oleg-shilo/cs-script.net-framework/tree/master/Source/Build) in the same location where your _cscs.exe_ is.<br>
   Alternatively specify the location of the provider dll in the global configuration as the `UseAlternativeCompiler` config value.   
 
 * __On .NET:__<br>
-  Roslyn is not a part of .NET binaries and it needs to be installed separately. CS-Script _Complete Distro_ includes Rolsyn and it is enabled by default on all fresh installations. If you need to enable Roslyn manually read about the procedure in this dedicated [guide](https://github.com/oleg-shilo/cs-script/wiki/C%23-7-support)
+  Roslyn is not a part of .NET binaries and it needs to be installed separately. CS-Script _Complete Distro_ includes Rolsyn and it is enabled by default on all fresh installations. If you need to enable Roslyn manually read about the procedure in this dedicated [guide](https://github.com/oleg-shilo/cs-script.net-framework/wiki/C%23-7-support)
 
 
 ## Command Line Interface
-_Note, this section does not cover the whole CLI but only highlights its most important elements. The whole CLI documentation can be generated with `cscs -?` command. You can also access its latest copy [here](https://github.com/oleg-shilo/cs-script/blob/master/help.txt)._ 
+_Note, this section does not cover the whole CLI but only highlights its most important elements. The whole CLI documentation can be generated with `cscs -?` command. You can also access its latest copy [here](https://github.com/oleg-shilo/cs-script.net-framework/blob/master/help.txt)._ 
 
 ----
 
@@ -295,7 +295,7 @@ Since it's problematic to reliable auto-detect free style auto-classes, they mus
 _Syntax:_ `cscs -pc:<precompiler_file> <script_file>`
 
 _Description:_ Specifies custom precompiler. This can be either script or assembly an file.
-(see https://www.cs-script.net/cs-script/help-legacy/precompilers.html)
+(see https://www.cs-script.net/cs-script.net-framework/help-legacy/precompilers.html)
 
 ```
 -pc           - If no file specified it prints the code template for the custom precompiler.
@@ -307,9 +307,9 @@ _Description:_ Specifies custom precompiler. This can be either script or assemb
               - Precompiles the script with the specified precompiler(s).
 ```
 
-Script recompilation is a powerful mechanism somewhat similar to the C++ precompilation. It gives user an unrestricted ability to massage (modify) the source code just before it's fed to the compiler. The feature can be extremely valuable for adding language features that are not directly available in C#. Anything from executing encrypted scripts to advanced DSL features. Thus, CS-Script itself uses a built-in precompiler to decorate classless scripts with the class declaration on-fly ([auto-class feature](https://github.com/oleg-shilo/cs-script/wiki/CLI---User-Guide#command-auto-class))
+Script recompilation is a powerful mechanism somewhat similar to the C++ precompilation. It gives user an unrestricted ability to massage (modify) the source code just before it's fed to the compiler. The feature can be extremely valuable for adding language features that are not directly available in C#. Anything from executing encrypted scripts to advanced DSL features. Thus, CS-Script itself uses a built-in precompiler to decorate classless scripts with the class declaration on-fly ([auto-class feature](https://github.com/oleg-shilo/cs-script.net-framework/wiki/CLI---User-Guide#command-auto-class))
 
-The following is a script sample that uses [heshdef.cs](https://github.com/oleg-shilo/cs-script/blob/master/Source/deployment/samples/Precompilers/AdvancedSamples/Precompilers/hashdef.cs) prcompiler to support C++ style `#define` macros for C#:
+The following is a script sample that uses [heshdef.cs](https://github.com/oleg-shilo/cs-script.net-framework/blob/master/Source/deployment/samples/Precompilers/AdvancedSamples/Precompilers/hashdef.cs) prcompiler to support C++ style `#define` macros for C#:
 
 _Note, the sample uses `//css_pc` directive directly in the script C# code. This directive is a full equivalent of `-pc` CLI command._
 
